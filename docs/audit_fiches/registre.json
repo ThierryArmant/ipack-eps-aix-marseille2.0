@@ -6949,7 +6949,7 @@
     },
     {
       "path": "data/ipack/fiches/ipack_066_article_88_dossiers_dossiereps_eleves_import_d_eleves_depuis_pronote_ecole_directe.txt",
-      "sha256": "b090ff70fba3513508707cfd29c4f676f4009ed6acbf2870e533fd9cac9c53a2",
+      "sha256": "d65880c69eaaa172661e7556a16d8f029adfc36312d2286e8d2cac25e3420ef3",
       "famille": "ipack",
       "statut_audit": "a_relire",
       "statut_catalogue": "revue_2026-11-03_affirmations_controlees",
@@ -11151,7 +11151,7 @@
     },
     {
       "path": "data/ipack/visite_college_2026_10_18/groupes_as_sss_placement_eleves.txt",
-      "sha256": "318be5f882c005bb1367e23c874987ccea239053b24388fe29e622d19baa10d0",
+      "sha256": "d6d36a65034146fe4db52ab46447d959939a21812ee883c75c5235dd69fb0bf8",
       "famille": "ipack",
       "statut_audit": "a_relire",
       "statut_catalogue": "releve_ecran_correspondant_2026-10-18",

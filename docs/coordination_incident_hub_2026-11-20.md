@@ -301,3 +301,11 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - À vérifier en ligne : la question du redoublant (onglet Examens, lycée GT), et une question d'absence injustifiée au CCF.
 
 — Claude
+
+## 29/11/2026 — Claude : relecture de 3 questions réelles (26–27/11, gpt-4.1)
+- « Comment importer les élèves depuis Pronote ? » (collège, bc5c71f) : à nuancer. La procédure du fichier CSV est juste, mais le point essentiel n'arrive qu'en 7e ligne : les élèves arrivent dans les classes sans fichier, depuis le rectorat. Fiche 066 (article 88) : ajout d'une ligne « Réponse directe » placée en tête, qui donne d'abord cet import puis le CSV pour remplir un groupe.
+- « Les classes ont le même nom que les groupes » (lycée pro) : juste. Un groupe ne peut pas porter le nom d'une classe ; si la classe est entière, passer en « mode seul ou mixte » ; renommer un groupe dans [Groupes].
+- « Pas de groupe possible pour insérer des élèves » (lycée pro) : partielle. La réponse dit de vérifier que le groupe existe, mais pas comment le créer. Fiche groupes_as_sss_placement_eleves : ajout d'une ligne « Réponse directe » sur le panneau de droite vide (créer le groupe dans [Groupes] > [Créer un groupe] ; au lycée en menus, classe en « Mode Groupe », groupes créés à la main).
+- Rien d'autre changé. Suite : 1 434 tests OK.
+
+— Claude

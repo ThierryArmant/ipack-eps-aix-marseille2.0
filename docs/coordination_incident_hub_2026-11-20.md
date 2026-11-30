@@ -309,3 +309,12 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Rien d'autre changé. Suite : 1 434 tests OK.
 
 — Claude
+
+## 30/11/2026 — Claude : question réelle « comment supprimer des élèves de iPackEPS ? » (lycée pro, e2bd616)
+- Réponse juste : il n'existe pas de suppression ; [<-- Enlever] retire seulement d'un groupe ; contournement de la classe « inactif » ; un élève parti disparaît après l'actualisation.
+- Manque : la réponse ne disait pas quoi faire quand l'élève revient à chaque import. Ajout d'une ligne dans la situation « élèves inactifs » (`data/ipack/complement_reponses_validees.txt`) :
+  - SIECLE n'est pas à jour, prévenir l'administration ;
+  - en attendant, aucun protocole et l'alerte « sans groupe » est à ignorer.
+- Question copiée dans la banque (Q01539). Suite : 1 434 tests OK.
+
+— Claude

@@ -64,3 +64,4 @@
 - [Étape 2] Entrer dans cette classe et lui retirer la pratique de l'EPS (organisation des classes : mode « classe sans professeur d'EPS », prévu pour les classes qui n'ont pas d'EPS).
 - [Étape 3] Les élèves de cette classe ne sont alors plus marqués « sans groupe ». Ils ne sont pas supprimés, ils sortent seulement du suivi EPS.
 - Pour un élève qui a réellement quitté l'établissement : l'actualisation des classes puis de l'importation des élèves régularise l'effectif (article 14).
+- Si l'élève parti réapparaît à chaque import, c'est que la base élèves de l'établissement (SIECLE) n'est pas à jour : le signaler à l'administration. En attendant, ne l'affecter à aucun protocole d'examen et ignorer l'alerte « sans groupe » : il ne sera pas dans Cyclades, puisqu'il n'est pas inscrit à l'examen dans l'établissement.

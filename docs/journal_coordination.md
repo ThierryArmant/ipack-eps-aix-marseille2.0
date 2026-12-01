@@ -3793,3 +3793,5 @@ Restent sans source recueillie (à ne pas traiter dans ce lot) : baignade en sor
 - app.py : demande_preparation_concours (Capeps, Cafep, agrégation, CRPE, concours + préparer, réviser, connaître, programme, épreuves, sujets, oral, écrit, méthode…), réponse fixe « Préparation des concours » sans appel IA, branchée comme le refus des contenus didactiques. Exclus : conditions d'accès (peut-il, conditions, diplôme, licence, master, L3, inscription, contractuel), questions d'élèves, CCF et logiciels.
 - Banque de 1 426 questions : aucun déclenchement. Tests : tests/test_refus_preparation_concours.py.
 - Non fait : l'absence générale de « je n'ai pas d'information » quand aucune fiche ne traite du sujet (modification du moteur, à mesurer avant).
+
+- 2026-12-01 — Veille mensuelle : 0 textes nouveaux, voir docs/veille/2026-12.md

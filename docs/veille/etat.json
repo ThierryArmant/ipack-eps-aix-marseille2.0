@@ -1,9 +1,10 @@
 {
-  "dernier_passage": "2026-11-01",
-  "bo_dernier_numero_repere": "n° 41 du 29 octobre 2026 (sommaire non lu, à vérifier)",
+  "dernier_passage": "2026-12-01",
+  "bo_dernier_numero_repere": "n° 45 du 26 novembre 2026 (sommaires n° 37 à 45 non lus, à vérifier)",
   "sources_inaccessibles": [
     "BO (lecture directe)",
-    "Éduscol (lecture directe)"
+    "Éduscol (lecture directe)",
+    "Académie Aix-Marseille (page examens EPS ; bulletins académiques en maintenance)"
   ],
   "elements": [
     {
@@ -54,6 +55,12 @@
       "titre": "Journée nationale du sport scolaire",
       "date": "à vérifier",
       "url": "https://eduscol.education.fr/3475/journee-nationale-du-sport-scolaire",
+      "source": "Éduscol"
+    },
+    {
+      "titre": "Pratiques sportives à l'École",
+      "date": "à vérifier",
+      "url": "https://eduscol.education.gouv.fr/7096/pratiques-sportives-l-ecole",
       "source": "Éduscol"
     }
   ]

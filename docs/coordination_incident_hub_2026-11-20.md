@@ -318,3 +318,24 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Question copiée dans la banque (Q01539). Suite : 1 434 tests OK.
 
 — Claude
+
+## 07/12/2026 — Claude : relecture de 5 questions réelles (01–07/12, onglet Textes)
+- « Intervenant extérieur à l'AS ? » : juste.
+- « Intervenant sans l'enseignant à l'AS ? » : la réponse (« non ») est plausible mais mal étayée. Elle s'appuie sur la responsabilité de l'enseignant et sur une fiche de surveillance en cours d'EPS. Le texte qui trancherait est celui des statuts obligatoires des AS (R. 552-2) : non ajouté, en raison de la règle « rien sur l'UNSS » ; question posée à Thierry.
+- « Le droit de filmer des élèves ? » : partielle. La réponse ne demande l'accord qu'« pour utiliser ou diffuser », alors que l'enregistrement lui-même suppose l'accord écrit préalable.
+- « Vidéo différée sur tablette pour valider des figures en gym » : fausse. Le hub l'a classée HORS PÉRIMÈTRE, aucun mot du filtre de l'onglet Textes ne correspondant.
+- « Tableau Excel des tests physiques ? » : pas de réponse (« pas trouvé »), faute de ligne « Réponse directe » sur le tableur.
+- Corrections :
+  1. `app.py`, filtre hors périmètre de l'onglet Textes : ajout du vocabulaire image et numérique (vidéo, filmer, tablette, caméra, photo, image, tableur, excel, données, gym, figures, tests…). Les 3 questions réelles sont ajoutées à `tests/test_hors_perimetre.py`, et une question météo y reste rejetée.
+  2. `droit_image_eleves_photos_videos.txt` : réponse directe « filmer en cours d'EPS, même sans diffusion » :
+     - accord écrit préalable, en pratique l'autorisation de l'établissement ;
+     - un élève sans autorisation n'est pas filmé ;
+     - appareil de l'établissement, pas de téléphone personnel ;
+     - stockage de l'établissement, effacement après usage ;
+     - textes à l'appui : CNIL et académie de Nancy-Metz, citées comme sources.
+     Motif de catalogue élargi (vidéo, tablette, caméra), sans la vidéosurveillance.
+  3. Fiche RGPD (021) : réponse directe « tableur des résultats des élèves ». Oui, mais c'est un traitement de données sous la responsabilité du chef d'établissement : données utiles seulement, aucune donnée médicale, stockage de l'établissement ou de l'ENT, pas de diffusion, suppression ensuite, chef d'établissement et DPD si le fichier est partagé.
+  4. Extraits cités conservés dans `sources/officiels/2026-12-07/` (vérifiés par le test des citations).
+- Suite : 1 435 tests OK.
+
+— Claude

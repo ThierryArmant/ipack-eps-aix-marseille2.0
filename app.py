@@ -1982,6 +1982,10 @@ if prompt_a_traiter:
                 # ✅ AJOUT (06/11/2026) : protection des données (« Demande d'exercice des droits RGPD » était rejetée avant la recherche)
                 "rgpd", "données personnelles", "donnees personnelles", "protection des données", "cnil", "dpd", "dpo",
                 "délégué à la protection", "droit d'accès", "droit d'effacement", "rectification", "exercice des droits",
+                # ✅ AJOUT (07/12/2026) : image et numérique en cours d'EPS (« vidéo différée sur la tablette pour valider des figures en gym » était rejetée)
+                "vidéo", "video", "vidéos", "filmer", "filmé", "film", "tablette", "tablettes", "caméra", "camera", "photo", "photos",
+                "droit à l'image", "image", "smartphone", "téléphone", "numérique", "application", "appli", "tableur", "excel",
+                "fichier", "données", "donnees", "gym", "figure", "figures", "test", "tests", "qualités physiques",
             ]
             
             # ✅ CORRECTION : les mots courts (ps, ms, cp, cap, bac, loi, eps...) sont cherchés

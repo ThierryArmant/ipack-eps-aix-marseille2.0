@@ -35,14 +35,29 @@ class HorsPerimetreTests(unittest.TestCase):
                   "Demande d'exercice des droits RGPD",
                   "Que répondre à une demande d'exercice des droits ?",
                   "RGPD et EPS",
-                  "Un parent demande la rectification de ses données personnelles"):
+                  "Un parent demande la rectification de ses données personnelles",
+                  "Je voudrais utiliser la vidéo différée sur la tablette pour valider des figures en gym",
+                  "J’ai le droit de filmer des élèves",
+                  "Je voudrais recueillir les données des tests sur les qualités physiques de mes élèves dans un tableau Excel. J’ai le droit?"):
             self.assertFalse(self.hors_sujet(q), q)
 
     def test_questions_etrangeres_restent_rejetees(self):
         for q in ("Quelle est la meilleure recette de tarte aux pommes ?",
-                  "Comment réparer ma machine à laver ?"):
+                  "Comment réparer ma machine à laver ?",
+                  "Quel temps fera-t-il demain à Marseille ?"):
             self.assertTrue(self.hors_sujet(q), q)
 
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class QuestionsHumaines20261207(unittest.TestCase):
+    def test_video_et_tableur_trouvent_leur_fiche(self):
+        from knowledge_catalog import priority_context
+        for q, attendu in (("Je voudrais utiliser la vidéo différée sur la tablette pour valider des figures en gym", 'filmer des élèves en cours'),
+                           ("J’ai le droit de filmer des élèves", 'filmer des élèves en cours'),
+                           ("Je voudrais recueillir les données des tests sur les qualités physiques de mes élèves dans un tableau Excel. J’ai le droit?", 'noter dans un tableur')):
+            with self.subTest(q=q):
+                self.assertIn(attendu, priority_context(q, 'Tous publics', 'textes'))
+        self.assertNotIn('filmer des élèves en cours', priority_context("le rapport de vidéosurveillance du gymnase", 'Tous publics', 'textes'))

@@ -11950,7 +11950,7 @@
     },
     {
       "path": "data/textes/fiches/base_textes_officiels_021_situation_15e_section_conformite_rgpd_drane_dane_et_applications_bas_code_no_code.txt",
-      "sha256": "9485d59546fb2a82612bbb80199a449e048afddc33ba1ac258dde0ba52cfd0a5",
+      "sha256": "ca9bd5912bdaa3cdb56933754dfe52fe439169acaf98e07bd1138862e18e057a",
       "famille": "textes",
       "statut_audit": "a_relire",
       "statut_catalogue": "sources_officielles_consultees_2026-10-16",
@@ -13407,7 +13407,7 @@
     },
     {
       "path": "data/textes/fiches/droit_image_eleves_photos_videos.txt",
-      "sha256": "2af08fc79787220906ca6c62ebeb046c9d92163886a28f6b1706c3773a953821",
+      "sha256": "0ce2b7fd053bf25b0a4f1ced0025616f2253c82be18c5115cb7247de1ab68bbe",
       "famille": "textes",
       "statut_audit": "a_relire",
       "statut_catalogue": "texte_officiel_lu_2026-10-25",

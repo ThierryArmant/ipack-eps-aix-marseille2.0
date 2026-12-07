@@ -9007,7 +9007,8 @@
       "textes"
     ],
     "motifs": [
-      "droit a l.image|(?=.*(?:photo|film|video|camera|tablette|filme))(?=.*(?:eleve|enfant|classe))(?=.*(?:autoris|accord|droit|diffus|publi|consent|rgpd|parents?))"
+      "droit a l.image|(?=.*(?:photo|film|video|camera|tablette|filme))(?=.*(?:eleve|enfant|classe))(?=.*(?:autoris|accord|droit|diffus|publi|consent|rgpd|parents?))",
+      "(?:\\bvideo(?!surveillance|protection)|filmer|\\bfilme|camera(?! de surveillance)|tablette|enregistr\\w* (?:l.image|les eleves|des eleves))"
     ],
     "domaine_textes": "11_numerique",
     "date_verification": "2026-10-25"

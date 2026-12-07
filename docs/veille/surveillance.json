@@ -1,17 +1,113 @@
 {
-  "date": "2026-11-30",
+  "date": "2026-12-07",
   "sources": {
-    "BO national": {},
-    "BO EPS": {},
+    "BO national": {
+      "url": "https://www.education.gouv.fr/bo",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-brevet-cap-parcoursup-le-calendrier-2027-341384": "Baccalauréat, brevet, CAP, Parcoursup : le calendrier 2027 | Ministère de l'Education nationale",
+        "https://eduscol.education.gouv.fr/5697/dates-des-examens-2027": "Dates des examens 2027 | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://www.education.gouv.fr/bo/2026/Hebdo9/MENE2531948N": "Évaluation de l'éducation physique et sportive aux baccalauréats général et technologique | Ministère de l'Education nationale",
+        "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20R%C3%A9f%C3%A9rentiel%20national%20pour%20l%E2%80%99examen%20ponctuel%20terminal%20%E2%80%93%20Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%20et%20technologique%2C%20enseignement%20commun%20d%E2%80%99%C3%A9ducation%20physique%20et%20sportive%20%28EPS%29-480512.pdf": "Référentiel national pour l'examen ponctuel terminal – Baccalauréat ...",
+        "https://www.education.gouv.fr/cid51623/conditions-inscription-concours-externe-capeps.html": "Enseigner l'éducation physique et sportive : le Capeps - devenirenseignant.gouv.fr",
+        "https://www.education.gouv.fr/sites/default/files/document/annexe-ix-session-normale-2027-calendrier-des-epreuves-ecrites-d-enseignement-general-du-cap-519844.pdf": "calendrier des épreuves écrites d'enseignement général du CAP",
+        "https://www.education.gouv.fr/bo/20/Hebdo31/MENE2018678C.htm": "Évaluation de l'enseignement d'éducation physique et sportive au certificat d'aptitude professionnelle - Organisation des épreuves en contrôle en cours de formation et sous la form",
+        "https://www.education.gouv.fr/bo/2026/Hebdo30/MENH2611003N": "Emplois et procédure d'affectation dans les établissements d'enseignement supérieur – Année 2027 | Ministère de l'Education nationale",
+        "https://www.education.gouv.fr/sites/default/files/document/annexe-iii-session-2027-calendrier-des-epreuves-ecrites-du-baccalaureat-general-519826.pdf": "Annexe III – Session 2027 : calendrier des épreuves écrites du ..."
+      }
+    },
+    "BO EPS": {
+      "url": "https://www.education.gouv.fr/bo/recherche?search_api_fulltext=education%20physique%20sportive",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://eduscol.education.gouv.fr/sites/default/files/document/nds-consolidee-definition-epreuve-bac-eppcs-102123.pdf": "Éducation physique, pratiques et culture sportives (EPPCS) - Eduscol",
+        "https://www.education.gouv.fr/bo/18/Hebdo9/MENE1804087C.htm": "Évaluation de l'éducation physique et sportive aux examens du baccalauréat professionnel, du brevet des métiers d'art, du certificat d'aptitude professionnelle et du brevet d'étude",
+        "https://eduscol.education.gouv.fr/4434/education-physique-et-sportive": "Éducation physique et sportive | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://www.education.gouv.fr/bo/2026/Hebdo9/MENE2531948N": "Évaluation de l'éducation physique et sportive aux baccalauréats général et technologique | Ministère de l'Education nationale",
+        "https://www.education.gouv.fr/sites/default/files/document/Annexe%202%20%E2%80%93%20R%C3%A9f%C3%A9rentiel%20national%20pour%20l%E2%80%99examen%20ponctuel%20terminal%20%E2%80%93%20Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%20et%20technologique%2C%20enseignement%20commun%20d%E2%80%99%C3%A9ducation%20physique%20et%20sportive%20%28EPS%29-480512.pdf": "Référentiel national pour l'examen ponctuel terminal – Baccalauréat ...",
+        "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20R%C3%A9f%C3%A9rentiel%20national%20pour%20le%20contr%C3%B4le%20en%20cours%20de%20formation%20%28CCF%29%20%E2%80%93%20Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%20et%20technologique%2C%20enseignement%20commun%20d%E2%80%99%C3%A9ducation%20physique%20et%20sportive%20%28EPS%29-480509.pdf": "Référentiel national pour le contrôle en cours de formation (CCF ...",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/rap26lyceegtproepsrapport-cne-2025-124028.pdf": "Rapport annuel session 2025 Janvier 2026 - Eduscol",
+        "https://eduscol.education.gouv.fr/5784/programmes-et-ressources-en-education-physique-et-sportive-eps-voie-gt": "Programmes et ressources en éducation physique et sportive (EPS) - voie GT | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/s0bac21-tle-eppcs-illustrationattendusepreuveecritepdf-93777.pdf": "Enseignement de spécialité Éducation physique, pratiques et ..."
+      }
+    },
     "Aix-Marseille bulletins": {
       "url": "https://bulacad.ac-aix-marseille.fr/",
       "last_success": "2026-11-18",
       "links": {}
     },
-    "Aix-Marseille examens": {},
-    "Aix-Marseille aménagements": {},
-    "Nice": {},
-    "Créteil iPackEPS": {},
-    "Éduscol EPS": {}
+    "Aix-Marseille examens": {
+      "url": "https://www.ac-aix-marseille.fr/examens-et-concours-121498",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://www.pedagogie.ac-aix-marseille.fr/jcms/c_11152529/fr/ressources-academiques-et-cyclades-eps": "Éducation physique et sportive, Aix - Marseille, Ressources académiques et Cyclades EPS",
+        "https://www.pedagogie.ac-aix-marseille.fr/jcms/c_11099452/es/la-cellule-eps": "Éducation physique et sportive, Aix - Marseille, La cellule EPS",
+        "https://bulacad.ac-aix-marseille.fr/uploads/BA/BA1040/DIEC1040-1773.pdf?ts=1742842251": "Division des Examens et Concours - bulacad .ac-aix-mar",
+        "https://www.ac-aix-marseille.fr/amenagement-d-epreuves-aux-examens-121669": "Aménagement d'épreuves aux examens | Académie d'Aix-Marseille",
+        "https://bulacad.ac-aix-marseille.fr/uploads/BA/BA1022/DIEC1022-1757.pdf?ts=1728447046": "[PDF] Division des examens et concours DIEC 3.00 Pôle académique du ...",
+        "https://www.pedagogie.ac-aix-marseille.fr/jcms/c_11236706/fr/baccalaureat-session-2027-epreuves-ecrites-ece-grand-oral": "Sciences de la Vie et de la Terre, Aix - Marseille, Examens : bac, ECE, DNB, GO",
+        "https://www.ac-aix-marseille.fr/examens-121771": "Examens | Académie d'Aix-Marseille",
+        "https://www.ac-aix-marseille.fr/inscriptions-aux-examens-session-2027-123154": "Inscriptions aux examens - Session 2027 | Académie d'Aix-Marseille"
+      }
+    },
+    "Aix-Marseille aménagements": {
+      "url": "https://www.ac-aix-marseille.fr/amenagement-d-epreuves-aux-examens-121669",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://www.ac-aix-marseille.fr/inscriptions-aux-baccalaureats-general-et-technologique-2027-121766": "Inscriptions aux baccalauréats général et technologique 2027",
+        "https://www.ac-aix-marseille.fr/media/35409/download": "INSCRIPTION AU BACCALAUREAT GENERAL ET TECHNOLOGIQUE Epreuves 2027 et 2028",
+        "https://www.ac-aix-marseille.fr/amenagement-d-epreuves-aux-examens-121669": "Aménagement d'épreuves aux examens | Académie d'Aix-Marseille",
+        "https://www.site.ac-aix-marseille.fr/clg-rousset/spip/AMENAGEMENTS-D-EPREUVES-AU-DNB-2027-procedure-INCLUSCOL.html": "AMENAGEMENTS D'EPREUVES AU DNB 2027 : procédure ...",
+        "https://www.site.ac-aix-marseille.fr/lyc-monnet/spip/Bac-2027-Ce-qui-change-pour-les-lyceens-Le-point-complet.html": "Bac 2027 : Ce qui change pour les lycéens — Le point complet - Lycée Lycée Polyvalent Jean Monnet",
+        "https://www.site.ac-aix-marseille.fr/lyc-hessel-vaison/spip/Amenagement-des-examens-au-lycee.html": "Aménagement des examens pour les élèves de Terminale",
+        "https://www.site.ac-aix-marseille.fr/clg-durance/spip/Demande-d-amenagements-des-conditions-de-passation-des-epreuves-au-DNB-et-ou.html": "Demande d'aménagements des conditions de passation des (…)"
+      }
+    },
+    "Nice": {
+      "url": "https://www.ac-nice.fr/",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://www.ac-nice.fr/bac": "Baccalauréat | Académie de Nice",
+        "https://www.pedagogie.ac-nice.fr/eps/sauvetage-aquatique": "Sauvetage aquatique | Site disciplinaire EPS 06-83",
+        "https://www.pedagogie.ac-nice.fr/eps/mentions-legales": "mentions-legales | Site disciplinaire EPS 06-83",
+        "https://www.pedagogie.ac-nice.fr/eps/category/examens/page/2": "examens | Site disciplinaire EPS 06-83 | Page 2 - pedagogie.ac-nice.fr",
+        "https://www.pedagogie.ac-nice.fr/eps/category/examens": "examens | Site disciplinaire EPS 06-83 - pedagogie.ac-nice.fr",
+        "https://www.pedagogie.ac-nice.fr/eps/circulaire-academique-examens": "Circulaire Académique Examens | Site disciplinaire EPS 06-83",
+        "https://www.pedagogie.ac-nice.fr/eps": "l'Actualité N°1 de L'EPS dans l'académie de Nice",
+        "https://www.pedagogie.ac-nice.fr/eps/la-minute-generation": "la minute génération | Site disciplinaire EPS 06-83",
+        "https://www.pedagogie.ac-nice.fr/eps/controle-en-cours-de-formation-baccalaureat-general-et-technologique": "BACCALAURÉAT GÉNÉRAL ET TECHNOLOGIQUE – CCF",
+        "https://www.pedagogie.ac-nice.fr/eps/baccalaureat-professionnel-ccf": "BACCALAURÉAT PROFESSIONNEL – CCF - pedagogie.ac-nice.fr"
+      }
+    },
+    "Créteil iPackEPS": {
+      "url": "https://ipackeps.ac-creteil.fr/",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://ipackeps.ac-creteil.fr/spip.php?article21=": "Suivi des nouveautés iPackEPS",
+        "https://ipackeps.ac-creteil.fr/spip.php?article62=": "[Doc complet - Partie 2] Les saisies sur Cyclades / Santorin - iPackEPS",
+        "https://ipackeps.ac-creteil.fr/spip.php?article61=": "[Doc complet - Partie 1] Les étapes nécessaires pour ... - iPackEPS"
+      }
+    },
+    "Éduscol EPS": {
+      "url": "https://eduscol.education.gouv.fr/4434/education-physique-et-sportive",
+      "last_success": "2026-12-07",
+      "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
+      "links": {
+        "https://eduscol.education.gouv.fr/5697/dates-des-examens-2027": "Dates des examens 2027 | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/5706/les-epreuves-terminales-du-baccalaureat-general": "Les épreuves terminales du baccalauréat général | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/5616/les-epreuves-terminales-du-baccalaureat-technologique": "Les épreuves terminales du baccalauréat technologique | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/5700/presentation-du-baccalaureat-general": "Présentation du baccalauréat général | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/4434/education-physique-et-sportive": "Éducation physique et sportive | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/5694/candidats-individuels-au-baccalaureat-general-et-au-baccalaureat-technologique": "Candidats individuels au baccalauréat général et au baccalauréat technologique | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/7087/rentree-2026-2027": "Rentrée 2026-2027 | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
+        "https://eduscol.education.gouv.fr/5784/programmes-et-ressources-en-education-physique-et-sportive-eps-voie-gt": "Programmes et ressources en éducation physique et sportive (EPS) - voie GT | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire"
+      }
+    }
   }
 }

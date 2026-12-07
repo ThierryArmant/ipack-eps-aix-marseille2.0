@@ -1830,6 +1830,24 @@
       "recherche_active": true,
       "remplace_par": null,
       "controle_a_poursuivre": false
+    },
+    {
+      "path": "data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt",
+      "title": "Association sportive (AS) : ce que dit le code de l'éducation (président, animation, intervenant extérieur)",
+      "domaine": "04_vie_etablissement",
+      "publics_explicites": [
+        "college",
+        "gt",
+        "pro",
+        "cap"
+      ],
+      "sources": [
+        "https://www.legifrance.gouv.fr"
+      ],
+      "statut": "source_officielle_lue_2026_12_07_a_confirmer_legifrance",
+      "recherche_active": true,
+      "remplace_par": null,
+      "controle_a_poursuivre": false
     }
   ]
 }

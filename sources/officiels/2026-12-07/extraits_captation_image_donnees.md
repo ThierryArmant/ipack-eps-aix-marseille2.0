@@ -12,3 +12,13 @@ Lorsque vous enregistrez l'image d'un élève, ne pas utiliser un appareil perso
 https://cnil.fr/fr/cnil-direct/question/utilisation-des-photos-des-eleves-faut-il-laccord-des-parents
 
 Toute personne dispose sur son image et sur l'utilisation qui en est faite d'un droit exclusif et peut s'opposer à sa reproduction et à sa diffusion.
+
+## Code de l'éducation, articles L. 552-2 et R. 552-2 (association sportive), texte reproduit par le SNEP-FSU
+https://lesite.snepfsu.fr/wp-content/uploads/2024/11/Articles-L552_R552-code-de-leducation.pdf
+(à confirmer sur Légifrance, version en vigueur)
+
+Une association sportive est créée dans tous les établissements du second degré.
+L'association est administrée par un comité directeur présidé par le chef d'établissement, président de l'association.
+L'animation de l'association est assurée par les enseignants d'éducation physique et sportive de l'établissement.
+Un personnel qualifié peut assister l'équipe pédagogique, à la demande et sous la responsabilité de cette dernière.
+Il doit recevoir l'agrément du comité directeur.

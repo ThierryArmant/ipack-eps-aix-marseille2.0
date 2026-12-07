@@ -9509,5 +9509,20 @@
     "exclure_motifs": [
       "redoubl\\w* (?:sa |la |en |une )?(?:seconde|2nde|premiere|1re|sixieme|cinquieme|quatrieme|troisieme|[3456]e)\\b|\\bdnb\\b|brevet|\\bbts\\b"
     ]
+  },
+  "data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt": {
+    "title": "Association sportive (AS) : ce que dit le code de l'éducation (président, animation, intervenant extérieur)",
+    "statut": "source_officielle_lue_2026_12_07_a_confirmer_legifrance",
+    "examens": [],
+    "prioritaire": true,
+    "priorite": 300,
+    "modes": [
+      "textes"
+    ],
+    "motifs": [
+      "(?=.*(?:association sportive|\\bl.?as\\b|\\ba l.as\\b|\\bunss\\b))(?=.*(?:intervenant|personnel qualifi|entraineur|educateur|benevole|animat|presid|comite directeur|responsable|sans (?:la presence de )?l.enseignant))"
+    ],
+    "exclure_motifs": [],
+    "domaine_textes": "04_vie_etablissement"
   }
 }

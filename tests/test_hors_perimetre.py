@@ -61,3 +61,14 @@ class QuestionsHumaines20261207(unittest.TestCase):
             with self.subTest(q=q):
                 self.assertIn(attendu, priority_context(q, 'Tous publics', 'textes'))
         self.assertNotIn('filmer des élèves en cours', priority_context("le rapport de vidéosurveillance du gymnase", 'Tous publics', 'textes'))
+
+    def test_as_code_education(self):
+        from knowledge_catalog import priority_context
+        titre = "code de l'éducation (président"
+        for q in ("un intervenant extérieur peut-il intervenir sans la présence de l'enseignant d'EPS au sein d'un entraînement à l'association sportive ?",
+                  "un intervenant extérieur peut-il intervenir à l'AS ?", "qui préside l'AS ?"):
+            with self.subTest(q=q):
+                self.assertIn(titre, priority_context(q, 'Collège (DNB)', 'textes'))
+        for q in ("tu as un intervenant en EPS ?", "un intervenant extérieur en cours d'EPS"):
+            with self.subTest(q=q):
+                self.assertNotIn(titre, priority_context(q, 'Collège (DNB)', 'textes'))

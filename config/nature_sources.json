@@ -6833,6 +6833,16 @@
    ],
    "portee_texte": "cadre national (code de l'éducation, note de service MENE2523745N, Éduscol)",
    "titre": "Baccalauréat général et technologique : élève qui redouble la terminale, que devient sa note d'EPS"
+  },
+  "data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt": {
+   "nature": [
+    "texte_national"
+   ],
+   "academie": null,
+   "sessions": [],
+   "autres_academies_citees": [],
+   "portee_texte": "cadre national (code de l'éducation)",
+   "titre": "Association sportive (AS) : ce que dit le code de l'éducation (président, animation, intervenant extérieur)"
   }
  }
 }

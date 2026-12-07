@@ -339,3 +339,16 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Suite : 1 435 tests OK.
 
 — Claude
+
+## 07/12/2026 — Claude : fiche AS tirée du code de l'éducation (accord de Thierry : « code de l'éducation oui, technique UNSS non »)
+- Nouvelle fiche `data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt` (onglet Textes) :
+  - articles L. 552-2 et R. 552-2 : AS obligatoire, comité directeur présidé par le chef d'établissement, animation par les enseignants d'EPS ;
+  - un personnel qualifié « peut assister l'équipe pédagogique, à la demande et sous la responsabilité de cette dernière », avec l'agrément du comité directeur ;
+  - le texte ne détaille pas la présence physique de l'enseignant à chaque séance : pour un cas précis, la décision revient au chef d'établissement, président de l'AS ;
+  - les règles techniques UNSS sont explicitement hors champ.
+- Statut : à confirmer sur Légifrance (texte lu dans une reproduction du SNEP-FSU). Extraits conservés dans `sources/officiels/2026-12-07/` et vérifiés par le test des citations.
+- Catalogue : motif « AS / association sportive / UNSS » associé à « intervenant, personnel qualifié, entraîneur, préside, comité directeur, sans l'enseignant ». Le verbe « tu as » et l'intervenant en cours d'EPS ne déclenchent pas la fiche (tests ajoutés).
+- `text_inventory.py` : le préfixe `association_sportive` est classé dans le domaine 04 ; classement régénéré.
+- Suite : 1 436 tests OK.
+
+— Claude

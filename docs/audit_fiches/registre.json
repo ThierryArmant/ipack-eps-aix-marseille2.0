@@ -13620,6 +13620,14 @@
       "statut_audit": "a_confirmer",
       "statut_catalogue": "source_officielle_lue_2026_11_26",
       "signaux": []
+    },
+    {
+      "path": "data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt",
+      "sha256": "b33ae3592ce41833dc9f8348876eb730e2413ae4ae150a7d26c6ee8b9a122e60",
+      "famille": "textes",
+      "statut_audit": "a_confirmer",
+      "statut_catalogue": "source_officielle_lue_2026_12_07_a_confirmer_legifrance",
+      "signaux": []
     }
   ],
   "revue_structurelle": {

@@ -1,6 +1,6 @@
 # Index ordonné des fiches Textes
 
-110 fiches classées. Les chemins restent stables pour conserver les liens et les tests. Le classement ne vaut pas revalidation juridique.
+111 fiches classées. Les chemins restent stables pour conserver les liens et les tests. Le classement ne vaut pas revalidation juridique.
 
 Les anciennes synthèses peuvent rester incomplètes. Une source explicite et son applicabilité doivent être contrôlées avant toute affirmation. Les priorités sont détaillées dans audit_textes_2026_10_18.md.
 
@@ -51,7 +51,7 @@ Les anciennes synthèses peuvent rester incomplètes. Une source explicite et so
 | [Droit de retrait d'un enseignant (danger grave et imminent)](../data/textes/situations_2026_11_02/droit_de_retrait_enseignant.txt) | dnb, gt, pro, cap | 3 | Références présentes ; statut détaillé au catalogue |
 | [Jurisprudence de référence : accident d'élève en EPS (enseignant, État, collectivité)](../data/textes/situations_2026_11_03/jurisprudence_accidents_eleves_eps.txt) | dnb, gt, pro, cap | 7 | Références présentes ; statut détaillé au catalogue |
 
-## Vie scolaire, direction, laïcité et égalité (14)
+## Vie scolaire, direction, laïcité et égalité (15)
 
 | Fiche | Public explicite | Sources liées | Suivi |
 |---|---|---:|---|
@@ -69,6 +69,7 @@ Les anciennes synthèses peuvent rester incomplètes. Une source explicite et so
 | [Association sportive : participation volontaire des élèves](../data/textes/situations_2026_11_02/as_participation_eleves.txt) | dnb, gt, pro, cap | 1 | Références présentes ; statut détaillé au catalogue |
 | [RGPD : répondre à une demande d'exercice des droits (données scolaires et EPS)](../data/textes/situations_2026_11_06/exercice_droits_rgpd_eleves.txt) | dnb, gt, pro, cap | 2 | Références présentes ; statut détaillé au catalogue |
 | [Harcèlement et mise à l'écart d'un élève par ses camarades : reconnaître et alerter](../data/textes/situations_2026_11_19/harcelement_entre_eleves_reconnaitre_alerter.txt) | dnb, gt, pro, cap | 3 | Références présentes ; statut détaillé au catalogue |
+| [Association sportive (AS) : ce que dit le code de l'éducation (président, animation, intervenant extérieur)](../data/textes/textes_2026_12_07/association_sportive_code_education_intervenant.txt) | college, gt, pro, cap | 1 | Références présentes ; statut détaillé au catalogue |
 
 ## Santé, inaptitudes et inclusion (5)
 

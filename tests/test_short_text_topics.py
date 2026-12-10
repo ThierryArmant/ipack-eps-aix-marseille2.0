@@ -63,3 +63,13 @@ class ShortTextTopicsTests(unittest.TestCase):
         self.assertTrue(e['est_unss'])
         self.assertTrue(e['est_cas_direct'])
         self.assertFalse(e['est_question_trop_courte'])
+
+    def test_pedagogical_digital_questions_reach_documents(self):
+        for q in ('Je voudrais utiliser la vidéo différée sur la tablette pour valider des figures en gym',
+                  'Puis-je filmer mes élèves en gymnastique ?',
+                  'Puis-je conserver les performances de mes élèves dans Excel ?',
+                  'Tableur pour les tests de qualités physiques'):
+            with self.subTest(q=q):
+                e=gates(q)
+                self.assertFalse(e['est_totalement_hors_sujet'])
+                self.assertTrue(kc.priority_context(q,'Lycée Général & Techno','textes'))

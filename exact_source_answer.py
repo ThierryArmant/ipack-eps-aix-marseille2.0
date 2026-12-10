@@ -349,7 +349,19 @@ _CONTACTS_SANS_REPONSE = {
 }
 
 
-def without_short_answer(extracts_html, audit, mode=None):
+def is_ipr_request(question):
+    """Reconnaît une position ou un accès inspection, pas la simple mention d'un IPR."""
+    q = ''.join(c for c in unicodedata.normalize('NFKD', str(question or '').lower().replace('’', "'"))
+                if not unicodedata.combining(c))
+    return bool(re.search(r"\b(?:je suis|en tant qu[e']?|comme)\s*[' ]*(?:un[e]? )?(?:ia[- ]?ipr|ipr|inspecteur|inspectrice)\b|\b(?:acces|interface|espace|compte|profil)\s+(?:de l[' ]|d[' ]|mon |ma |ia[- ]?)?(?:ipr|inspection|inspecteur|inspectrice)\b|\bcote (?:ia[- ]?ipr|ipr|inspection)\b", q))
+
+
+def ipr_documentation_limit():
+    return ("<h3>Réponse</h3><p>Je ne suis pas encore suffisamment documenté pour répondre précisément à cette question. "
+            "Ma documentation relative à l’interface IA-IPR est actuellement partielle.</p>")
+
+
+def without_short_answer(extracts_html, audit, mode=None, question=None):
     """Aucune réponse courte retenue : le dire honnêtement plutôt que présenter des extraits
     voisins comme une réponse. Les extraits restent consultables, repliés."""
     status = (audit.get('short_answer') or {}).get('status')
@@ -362,6 +374,8 @@ def without_short_answer(extracts_html, audit, mode=None):
                 'Voici les passages des fiches trouvés pour votre question ; vérifiez qu’ils correspondent à votre cas, '
                 'ou reposez la question dans quelques minutes.</p>'
                 '<details open><summary>Passages trouvés</summary>' + body + '</details>')
+    if mode == 'ipack' and is_ipr_request(question):
+        return ipr_documentation_limit()
     return ('<h3>Réponse</h3><p>Je n’ai pas trouvé, dans les fiches vérifiées du hub, de réponse directe à cette question. '
             'Pour ce point, adressez-vous ' + contact + '.</p>'
             '<details><summary>Passages proches consultés (ils ne répondent peut-être pas à votre question)</summary>'
@@ -386,7 +400,7 @@ def with_short_answer(llm, tracer, audit, question, selected, focus, reviewer, r
                         public=public, academy=academy,
                         context=dict(public=public, academie=academy) if (public or academy) else None)
     if not lead:
-        return without_short_answer(extracts_html, audit, mode)
+        return without_short_answer(extracts_html, audit, mode, question)
     numbered = render_focused_sources(selected, focus, reviewer, {}, numbered=True)
     report['display_version_lead'] = 'short-answer-v3'
     # Couverture : un extrait retenu que la réponse courte ne reprend pas reste visible, ouvert.
@@ -448,7 +462,7 @@ def with_common_pool(llm, tracer, audit, question, candidates, selected, focus,
                   omitted_from_mini=[i for i in focus if i not in cited],
                   pool_status='rendered' if lead else 'no_short_answer_kept')
     if not lead:
-        return without_short_answer(fallback, audit, mode)
+        return without_short_answer(fallback, audit, mode, question)
     owners = [p for p in candidates if any(s['id'] in cited for s in p['passages'])]
     positions = {p['id']: n for n, p in enumerate(pool, 1)}
     extracts = render_focused_sources(owners, cited, reviewer, report, numbered=True, positions=positions)
@@ -480,7 +494,7 @@ def exact_answer(llm, *, reviewer, tracer, documents, question, public, mode, ac
                   relevance_proven=False)
     if not candidates:
         report['status'] = 'no_documents'
-        return '<p>Aucun passage documentaire retrouvé pour cette demande.</p>'
+        return ipr_documentation_limit() if mode == 'ipack' and is_ipr_request(question) else '<p>Aucun passage documentaire retrouvé pour cette demande.</p>'
     scopes, scope_ids, sources = {}, {}, []
     sections, section_ids = {}, {}
     selectable = set()
@@ -514,6 +528,7 @@ Choisis d'abord la source principale qui traite l'action, l'objet et la phase de
 Le champ section renvoie à la table sections : intitulé de situation, ou titre du
 document si l'extrait n'a plus son en-tête (origin). C'est un repère, pas une preuve.
 Privilégie la situation correspondant à l'action demandée ; un même logiciel ne suffit pas.
+Respecte le profil et l'interface depuis lesquels l'utilisateur souhaite agir. Une source décrivant une autre opération dans la même interface ne justifie pas une réponse ; si aucune source ne traite l'action demandée, ne sélectionne rien.
 Conserve ses branches conditionnelles utiles si la question ne permet pas de les départager.
 Une demande d'interlocuteur appelle le contact et ses limites, pas un diagnostic voisin.
 Complète seulement pour un autre volet demandé, un préalable explicitement nécessaire,
@@ -579,7 +594,7 @@ DONNEES :
             if choice.get('passages'):
                 raise ValueError('passages_without_source')
             report.update(status='no_source_selected', selected_ids=[])
-            return '<p>Aucune source applicable retenue par le sélecteur ; ce choix reste à vérifier.</p>'
+            return ipr_documentation_limit() if mode == 'ipack' and is_ipr_request(question) else '<p>Aucune source applicable retenue par le sélecteur ; ce choix reste à vérifier.</p>'
         selected = [by_id[i] for i in [main] + extra]
         focus = choice.get('passages')
         if focus is not None:

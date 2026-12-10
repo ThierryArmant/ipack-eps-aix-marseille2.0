@@ -1250,7 +1250,7 @@
     "prioritaire": true,
     "priorite": 290,
     "motifs": [
-      "(?:nom|adresse).{0,40}(?:chef|proviseur|principal|directeur|etablissement|college|lycee).{0,60}(?:faux|erron|pas le bon|n.est pas le bon|change|modifi|corrig|retraite)|(?:chef|proviseur|principal).{0,40}(?:retraite|parti|ancien).{0,60}(?:nom|ipack|inscrit)|(?:changer|modifier|corriger).{0,30}(?:l.)?adresse.{0,30}(?:college|lycee|etablissement)|(?:informations?|donnees).{0,30}etablissement.{0,40}(?:faus|erron)|ramses"
+      "(?:nom|adresse).{0,40}(?:chef|proviseur|principal|directeur|etablissement|college|lycee).{0,60}(?:faux|erron|pas le bon|n.est pas le bon|change|modifi|corrig|retraite)|(?:chef|proviseur|principal).{0,40}(?:retraite|parti|ancien).{0,60}(?:nom|ipack|inscrit)|(?:changer|modifier|corriger).{0,30}(?:l.)?adresse.{0,30}(?:college|lycee|etablissement)|(?:informations?|donnees).{0,30}etablissement.{0,40}(?:faus|erron)|ramses|(?:nom|identite|coordonnees|contact).{0,55}(?:chef|proviseur|principal|adjoint|directeur|secretaire general|agent comptable).{0,90}(?:incorrect|inexact|pas correct|predecesseur|ancien|pas a jour|erron|faux|modifi|corrig)|(?:chef|proviseur|principal|adjoint).{0,70}(?:predecesseur|ancien nom|nom incorrect|nom inexact|nom faux|nom pas a jour)"
     ],
     "modes": [
       "ipack"
@@ -7952,7 +7952,7 @@
       "(?:referent|correspondant) academique|a qui (?:m.adresser|ecrire|signaler|demander)|qui (?:contacter|peut me debloquer)|(?:bug|bogue).{0,60}(?:ipack|hub)|(?:ipack|hub).{0,60}(?:bug|bogue)|assistance ipack|adresse.{0,30}(?:assistance|support)"
     ],
     "exclure_motifs": [
-      "diasep|ramses|chef d.etablissement.{0,30}(?:faux|nom)"
+      "diasep|ramses|chef d.etablissement.{0,30}(?:faux|nom)|(?:nom|identite|coordonnees|contact).{0,55}(?:chef|proviseur|principal|adjoint|directeur|secretaire general|agent comptable).{0,90}(?:incorrect|inexact|pas correct|predecesseur|ancien|pas a jour|erron|faux|modifi|corrig)|(?:chef|proviseur|principal|adjoint).{0,70}(?:predecesseur|ancien nom|nom incorrect|nom inexact|nom faux|nom pas a jour)"
     ]
   },
   "data/examens/santorin_cas_pratiques/01_santorin_refuse_la_note_de_l_afl2_ou_de_l_afl3_il_faut.txt": {

@@ -2944,7 +2944,7 @@
     "prioritaire": true,
     "priorite": 320,
     "motifs": [
-      "rgpd|droit.*image|filmer|captation|video.*eleve|donnee.*(personnell|eleve)|application.*(glide|streamlit)|hebergement"
+      "rgpd|droit.*image|filmer|captation|video.*eleve|donnee.*(personnell|eleve)|application.*(glide|streamlit)|hebergement|(?=.*(?:tableur|excel|spreadsheet))(?=.*(?:eleves?|classe|performances?|qualites physiques|resultats?))"
     ],
     "date_verification": "2026-10-16",
     "domaine_textes": "11_numerique"

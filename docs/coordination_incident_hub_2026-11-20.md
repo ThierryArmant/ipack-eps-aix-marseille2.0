@@ -352,3 +352,19 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Suite : 1 436 tests OK.
 
 — Claude
+
+## 25/12/2026 — Claude : bascule du moteur sur gpt-6-luna (décision de Thierry : « partons sur Luna », envoi validé à 14 h 38)
+- Contexte : OpenAI arrête gpt-4.1, gpt-4.1-mini et gpt-4o-mini le 14/01/2027 et désigne gpt-6-luna comme remplaçant (page des retraits, consultée le 25/12/2026). Prix de Luna : 0,10 $ / 0,50 $ par million de jetons, contre 2 $ / 8 $ pour gpt-4.1. Son réglage de réflexion vaut « medium » par défaut ; il est forcé à « none ».
+- Nouveau module `openai_direct.py` : appel direct de l'API Chat Completions (urllib, comme l'adaptateur Albert), sans passer par llama-index, qui ne connaît pas forcément le nom gpt-6-luna.
+  - Paramètres envoyés : `reasoning_effort: none`, `max_completion_tokens`, `temperature: 0`. Si le modèle refuse la température, un seul nouvel essai sans elle.
+  - Une réponse tronquée est refusée. Les compteurs de jetons restent lus par les traces.
+- Moteur (choix des passages et rédaction, collègues et admin) : `openai_direct.modele()` construit Luna, avec Terra (gpt-6.1-terra) en secours, puis gpt-4.1 en dernier filet jusqu'au 13/01/2027 seulement.
+- Le secours en cascade enregistre le modèle qui a réellement répondu. L'objet partagé `llm_defaut` n'a pas de secours, pour ne pas garder un état « en panne » d'une session à l'autre.
+- Inchangé : les embeddings (text-embedding-3-small) et les essais admin « un modèle » (`openai_test_adapter`).
+- Tests : `tests/test_openai_direct.py` (6 tests) ; 3 tests mis à jour. Suite : 1 446 tests OK.
+- **Non testé en vrai** (pas de clé OpenAI dans l'atelier). Après le déploiement :
+  1. une question en ligne ; vérifier dans le journal que le modèle est gpt-6-luna et que « secours » est vide ;
+  2. rejouer les 37 B/H et le lot WEB01–WEB30 (référence : 35/37 en gpt-4.1).
+  Si le score baisse nettement : Terra en principal (une ligne dans `openai_direct.py`).
+
+— Claude

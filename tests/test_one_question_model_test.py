@@ -28,7 +28,7 @@ class OneQuestionModelTests(unittest.TestCase):
         calls = [n for n in ast.walk(blocks[0]) if isinstance(n, ast.Call)]
         self.assertEqual(calls[0].func.id, 'test_clients')
         self.assertEqual(calls[0].args[0].id, '_test_model')
-        self.assertIn('_test_selector if _test_gpt41 else OpenAI', Path('app.py').read_text())
+        self.assertIn('_test_selector if _test_gpt41 else openai_direct.modele(', Path('app.py').read_text())
 
     def test_selected_model_and_counter(self):
         from one_question_model_test import consume_model_test

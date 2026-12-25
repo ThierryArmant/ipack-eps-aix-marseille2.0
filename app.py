@@ -800,6 +800,11 @@ _generation_runtime = load_runtime()
 TracedLLM = _generation_runtime.TracedLLM
 usage_summary = _generation_runtime.usage_summary
 review_exam_answer = _generation_runtime.review_exam_answer
+import openai_direct
+# Depuis le 25/12/2026 (décision de Thierry) : gpt-6-luna sans réflexion partout, Terra en secours.
+# gpt-4.1, gpt-4.1-mini et gpt-4o-mini sont arrêtés par OpenAI le 14 janvier 2027 (remplaçant désigné : gpt-6-luna).
+# Objet partagé entre sessions : sans secours (le secours garde un état « en panne » pour la question en cours).
+llm_defaut = openai_direct.modele(openai_api_key, max_tokens=900, timeout=45, secours=False) if openai_api_key else None
 if openai_api_key:
     Settings.llm = OpenAI(
         model=modele_ia, temperature=0.0, api_key=openai_api_key, max_retries=0, timeout=45
@@ -1401,7 +1406,7 @@ if st.session_state.get("is_admin", False):
             st.caption("Essai Albert (différent des collègues) : gpt-4o-mini choisit les passages, Albert (gpt-oss-120b) rédige la réponse courte, "
                        "Mini rédige si Albert est indisponible. Le rejeu CSV garde son propre choix de moteur." + (" · version " + _sha if _sha else ""))
         else:
-            st.caption("Comme les collègues : gpt-4.1 choisit les passages et rédige la réponse courte (Mini en secours si gpt-4.1 ne répond pas). Deux appels, extraits et contrôles conservés. Aucun appel à Albert."
+            st.caption("Comme les collègues : gpt-6-luna (sans réflexion) choisit les passages et rédige la réponse courte (gpt-6.1-terra en secours si Luna ne répond pas). Deux appels, extraits et contrôles conservés. Aucun appel à Albert."
                        + (" · version " + _sha if _sha else ""))
 
         from openai_test_adapter import TEST_MODELS
@@ -1531,8 +1536,8 @@ if st.session_state.get("is_admin", False):
             and _comparison_batch.get("index", 0) < len(_comparison_batch.get("rows", []))):
         def _run_replay_model_comparison(row, academy):
             # Réglages propres au lot, sans modifier les modèles du hub ni autoriser un secours.
-            mini = OpenAI(model='gpt-4o-mini', temperature=0.0, api_key=openai_api_key,
-                          max_tokens=900, max_retries=0, timeout=30)
+            mini = openai_direct.OpenAIDirect(openai_direct.MODELE_PRINCIPAL, openai_api_key,
+                                              max_tokens=900, timeout=30)
             albert = _generation_runtime.albert_adapter.AlbertLLM(
                 st.secrets.get("ALBERT_API_KEY"), _comparison_batch["albert_model"],
                 temperature=0.0, timeout=30, allow_paused_test=True)
@@ -1544,8 +1549,8 @@ if st.session_state.get("is_admin", False):
             _admin_replay.comparison_step(st.session_state, _run_replay_model_comparison, _sha)
         st.rerun()
     with st.container(border=True, key="hub_admin_comparison"):
-        render_architecture_comparison(st, llm=Settings.llm, retrieve=_comparison_retrieve,
-                                      version=_sha, model=modele_ia,
+        render_architecture_comparison(st, llm=llm_defaut, retrieve=_comparison_retrieve,
+                                      version=_sha, model=openai_direct.MODELE_PRINCIPAL,
                                       albert_api_key=st.secrets.get("ALBERT_API_KEY"),
                                       albert_model=st.secrets.get("ALBERT_MODEL", ""))
 
@@ -1854,7 +1859,7 @@ if prompt_a_traiter:
         if st.session_state.get("is_admin", False):
             _provider_reponse = _admin_replay.provider_for_replay(st.session_state, _provider_reponse)
         _generation_llm = _generation_runtime.generation_llm(
-            openai_llm=Settings.llm, api_key=st.secrets.get("ALBERT_API_KEY"),
+            openai_llm=llm_defaut, api_key=st.secrets.get("ALBERT_API_KEY"),
             albert_model=st.secrets.get("ALBERT_MODEL", ""),
             provider=_provider_reponse)
         if _test_gpt41:
@@ -1888,20 +1893,16 @@ if prompt_a_traiter:
                 temperature=0.0, allow_paused_test=True)
             # Albert indisponible (quota, panne) : Mini rédige à sa place, sauf dans un lot de mesure d'Albert.
             _generation_llm = (_albert_redacteur if _lot_moteur == "albert_redige"
-                               else _albert_adapter.AlbertWithFallback(_albert_redacteur, Settings.llm))
+                               else _albert_adapter.AlbertWithFallback(_albert_redacteur, llm_defaut))
         if _mixed_trial and st.session_state.get("admin_mini_redige", True):
             # Rédacteur annoncé dans la trace (modèle de l'appel short_answer) : jamais de bascule silencieuse.
-            _generation_llm = OpenAI(model='gpt-4o-mini', temperature=0.0, api_key=openai_api_key,
-                                     max_tokens=900, max_retries=0, timeout=30)
+            _generation_llm = openai_direct.modele(openai_api_key, max_tokens=900, timeout=30)
         if _gpt41_selection and _lot_moteur in (None, "gpt41_tout"):
             # Depuis le 20/11/2026 (décision de Thierry après rejeu : 35/37 contre 33/37 avec Mini rédacteur) :
             # gpt-4.1 rédige aussi pour les collègues ; Mini en secours si gpt-4.1 ne répond pas.
             # Le lot « gpt-4.1 cherche, Mini rédige » garde Mini comme rédacteur, pour comparer.
-            _generation_llm = _generation_runtime.albert_adapter.ModeleAvecSecours(
-                OpenAI(model='gpt-4.1', temperature=0.0, api_key=openai_api_key,
-                       max_tokens=900, max_retries=0, timeout=40),
-                OpenAI(model='gpt-4o-mini', temperature=0.0, api_key=openai_api_key,
-                       max_tokens=900, max_retries=0, timeout=30))
+            # Depuis le 25/12/2026 : gpt-6-luna rédige (sans réflexion), gpt-6.1-terra en secours.
+            _generation_llm = openai_direct.modele(openai_api_key, max_tokens=900, timeout=40)
         llm_reponse = TracedLLM(_generation_llm, usage_ia, capture_text=False) if mode in ("examens", "ipack", "textes") else _generation_llm
         reponse_en_dur_ecartee = ""
         est_dnb = False
@@ -2931,8 +2932,8 @@ Les titres, priorités et exemples des fiches facilitent la recherche ; vérifie
                                          'normalisation_question': normalise_question(prompt),
                                          'sources_recherche': sources_consultees,
                                          'recherche': fiches_diag, 'erreur_recherche': erreur_rag}
-                        _orientation_llm = TracedLLM(_test_selector if _test_gpt41 else OpenAI(model='gpt-4o-mini', temperature=0.0,
-                            api_key=openai_api_key, max_tokens=600, max_retries=0, timeout=20),
+                        _orientation_llm = TracedLLM(_test_selector if _test_gpt41 else openai_direct.modele(
+                            openai_api_key, max_tokens=600, timeout=20),
                             usage_ia, capture_text=False, stage='selection') if _orientation_active else None
                         if _faithful_trial:
                             reponse_ia = _generation_runtime.exact_source_answer.exact_answer(
@@ -2940,15 +2941,9 @@ Les titres, priorités et exemples des fiches facilitent la recherche ; vérifie
                                 tracer=TracedLLM, question=prompt, public=niveau_actuel_form,
                                 documents=contexte_complet_ia, audit=diagnostic_ia,
                                 academy=academie_reponse, mode=mode, synthesis=True,
-                                selector_llm=(_generation_runtime.albert_adapter.ModeleAvecSecours(
-                                    OpenAI(model='gpt-4.1', temperature=0.0,
-                                        api_key=openai_api_key, max_tokens=600, max_retries=0, timeout=30),
-                                    OpenAI(model='gpt-4o-mini', temperature=0.0,
-                                        api_key=openai_api_key, max_tokens=600, max_retries=0, timeout=20))
-                                    if _gpt41_selection else
-                                    OpenAI(model='gpt-4o-mini', temperature=0.0,
-                                    api_key=openai_api_key, max_tokens=600, max_retries=0, timeout=20)
-                                    if (_mixed_trial or _albert_redige_trial) else None),
+                                # Depuis le 25/12/2026 : gpt-6-luna choisit les passages, gpt-6.1-terra en secours.
+                                selector_llm=(openai_direct.modele(openai_api_key, max_tokens=600, timeout=30)
+                                    if (_gpt41_selection or _mixed_trial or _albert_redige_trial) else None),
                                 common_pool=not (_albert_redige_trial or _gpt41_selection))
                             usage_ia['calls'] = diagnostic_ia.get('calls', [])
                             _doc_utilises = set(diagnostic_ia.get('exact_extracts', {}).get('selected_ids', []))

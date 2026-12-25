@@ -184,12 +184,13 @@ class ModeleAvecSecours:
         if self.fallback_reason is None:
             try:
                 result = invoke(self.primary, prompt, **kwargs)
-                self.resolved_model = getattr(self.primary, 'model', '')
+                self.resolved_model = getattr(self.primary, 'resolved_model', None) or getattr(self.primary, 'model', '')
                 return result
             except Exception as exc:
                 self.fallback_reason = type(exc).__name__
         result = invoke(self.fallback, prompt, **kwargs)
-        self.resolved_model = getattr(self.fallback, 'model', '')
+        # Secours en cascade (Luna -> Terra -> gpt-4.1) : on garde le modèle qui a réellement répondu.
+        self.resolved_model = getattr(self.fallback, 'resolved_model', None) or getattr(self.fallback, 'model', '')
         return result
 
     def complete(self, prompt, **kwargs):

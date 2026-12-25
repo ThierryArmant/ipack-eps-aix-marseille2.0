@@ -14,8 +14,8 @@ class RejeuGpt41Cherche(unittest.TestCase):
         app = Path('app.py').read_text(encoding='utf-8')
         self.assertIn('_gpt41_selection = bool(_faithful_trial and not _mixed_trial and not _albert_redige_trial', app)
         self.assertIn('and _lot_moteur in (None, "gpt41_cherche", "gpt41_tout"))', app)
-        self.assertIn("ModeleAvecSecours(", app)
-        self.assertIn("OpenAI(model='gpt-4.1', temperature=0.0,", app)
+        # Depuis le 25/12/2026 : Luna (avec Terra en secours) remplace gpt-4.1 et Mini.
+        self.assertIn("openai_direct.modele(openai_api_key, max_tokens=600, timeout=30)", app)
         self.assertIn('common_pool=not (_albert_redige_trial or _gpt41_selection))', app)
         # Les collègues : gpt-4.1 cherche, Mini rédige, pas d'Albert.
         self.assertIn('_albert_redige_voulu = False', app)

@@ -23,4 +23,4 @@ class EssaiAlbertRedige(unittest.TestCase):
         # Collègues : Mini rédige (20/11/2026) ; Albert reste disponible pour l'essai admin et le rejeu.
         self.assertIn('_albert_redige_voulu = False', app)
         self.assertNotIn('_albert_redige_voulu = True', app)
-        self.assertIn('AlbertWithFallback(_albert_redacteur, Settings.llm)', app)
+        self.assertIn('AlbertWithFallback(_albert_redacteur, llm_defaut)', app)

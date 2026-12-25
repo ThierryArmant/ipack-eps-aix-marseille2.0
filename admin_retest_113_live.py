@@ -130,7 +130,8 @@ def compact_comparison_diagnostic(result):
 
 # Un seul endroit pour choisir qui répond pendant le rejeu (le choix vaut pour tout le lot).
 ENGINE_CHOICES = {
-    "gpt-4.1 cherche et rédige (moteur des collègues depuis le 20/11/2026, 22 h 30)": "gpt41_tout",
+    "Luna cherche et rédige (moteur des collègues depuis le 25/12/2026)": "gpt41_tout",
+    "Sol cherche et rédige (essai : gpt-6.2-sol, réflexion « low », environ 20 fois le prix de Luna)": "sol",
     "gpt-4.1 cherche, Mini rédige (moteur des collègues du 20/11/2026 après-midi)": "gpt41_cherche",
     "Mini seul — Mini cherche et rédige (ancien moteur, avant le 20/11/2026)": "mini",
     "Mini cherche, Albert rédige": "albert_redige",
@@ -138,7 +139,8 @@ ENGINE_CHOICES = {
 }
 ENGINE_SHORT = {"mini": "Mini seul", "albert_redige": "Mini cherche, Albert rédige",
                 "gpt41_cherche": "gpt-4.1 cherche, Mini rédige",
-                "gpt41_tout": "gpt-4.1 cherche et rédige",
+                "gpt41_tout": "Luna cherche et rédige",
+                "sol": "Sol cherche et rédige",
                 "comparaison": "comparaison Mini / Albert"}
 ENGINE_HELP = {
     "mini": "gpt-4o-mini choisit les passages puis rédige. Aucun appel à Albert. Ancien moteur des collègues, gardé pour comparer.",
@@ -146,7 +148,9 @@ ENGINE_HELP = {
                      "Un appel à chacun par question. N'agit que sur ce lot.",
     "gpt41_cherche": "gpt-4.1 choisit les passages (un appel), gpt-4o-mini rédige la réponse courte (un appel). "
                      "Aucun appel à Albert. Gardé pour comparer (environ 1,5 centime par question).",
-    "gpt41_tout": "gpt-4.1 choisit les passages puis rédige la réponse courte (deux appels). Aucun appel à Albert. "
+    "sol": "gpt-6.2-sol choisit les passages puis rédige la réponse courte (deux appels, réflexion « low »). "
+           "Essai pour comparer avec Luna ; n'agit que sur ce lot (environ 5 centimes par question).",
+    "gpt41_tout": "Depuis le 25/12/2026 : gpt-6-luna choisit les passages puis rédige la réponse courte (deux appels, sans réflexion ; Terra en secours). Aucun appel à Albert. "
                   "C'est ce que voient les collègues (environ 2 centimes par question).",
     "comparaison": "Deux réponses par question dans le CSV : Mini fait tout d'un côté, Albert fait tout de l'autre. "
                    "Au maximum 2 appels à chacun par question ; 50 questions par lot.",
@@ -330,7 +334,7 @@ def render(st):
         if engine == "albert_redige" and not state.get("admin_faithful", True):
             st.error("Cochez « Mode documenté » dans les outils admin : Albert rédige la réponse courte de ce mode.")
             return
-        if engine in ("gpt41_cherche", "gpt41_tout") and not state.get("admin_faithful", True):
+        if engine in ("gpt41_cherche", "gpt41_tout", "sol") and not state.get("admin_faithful", True):
             st.error("Cochez « Mode documenté » dans les outils admin : l'essai gpt-4.1 porte sur le choix des passages de ce mode.")
             return
         st.markdown("**③ Quelles questions ?**")

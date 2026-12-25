@@ -1885,7 +1885,7 @@ if prompt_a_traiter:
         # gpt-4.1 choisit les passages, Mini rédige, pour les collègues et les questions directes de l'admin.
         # Un lot de rejeu « Mini seul » ou « Albert » garde son moteur ; l'essai Albert de l'admin aussi.
         _gpt41_selection = bool(_faithful_trial and not _mixed_trial and not _albert_redige_trial
-                                and _lot_moteur in (None, "gpt41_cherche", "gpt41_tout"))
+                                and _lot_moteur in (None, "gpt41_cherche", "gpt41_tout", "sol"))
         if _albert_redige_trial:
             _albert_adapter = _generation_runtime.albert_adapter
             _albert_redacteur = _albert_adapter.AlbertLLM(
@@ -1903,6 +1903,9 @@ if prompt_a_traiter:
             # Le lot « gpt-4.1 cherche, Mini rédige » garde Mini comme rédacteur, pour comparer.
             # Depuis le 25/12/2026 : gpt-6-luna rédige (sans réflexion), gpt-6.1-terra en secours.
             _generation_llm = openai_direct.modele(openai_api_key, max_tokens=900, timeout=40)
+        if _gpt41_selection and _lot_moteur == "sol":
+            # Essai admin (25/12/2026) : Sol rédige, sans secours, pour mesurer Sol seul.
+            _generation_llm = openai_direct.sol(openai_api_key)
         llm_reponse = TracedLLM(_generation_llm, usage_ia, capture_text=False) if mode in ("examens", "ipack", "textes") else _generation_llm
         reponse_en_dur_ecartee = ""
         est_dnb = False
@@ -2942,7 +2945,9 @@ Les titres, priorités et exemples des fiches facilitent la recherche ; vérifie
                                 documents=contexte_complet_ia, audit=diagnostic_ia,
                                 academy=academie_reponse, mode=mode, synthesis=True,
                                 # Depuis le 25/12/2026 : gpt-6-luna choisit les passages, gpt-6.1-terra en secours.
-                                selector_llm=(openai_direct.modele(openai_api_key, max_tokens=600, timeout=30)
+                                selector_llm=(openai_direct.sol(openai_api_key)
+                                    if (_gpt41_selection and _lot_moteur == "sol") else
+                                    openai_direct.modele(openai_api_key, max_tokens=600, timeout=30)
                                     if (_gpt41_selection or _mixed_trial or _albert_redige_trial) else None),
                                 common_pool=not (_albert_redige_trial or _gpt41_selection))
                             usage_ia['calls'] = diagnostic_ia.get('calls', [])

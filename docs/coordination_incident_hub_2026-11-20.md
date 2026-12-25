@@ -368,3 +368,12 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
   Si le score baisse nettement : Terra en principal (une ligne dans `openai_direct.py`).
 
 — Claude
+
+## 25/12/2026 — Claude : moteur « Sol » dans le rejeu admin (pour comparer avec Luna)
+- Le hub redémarre bien avec Luna (page chargée après réveil, 14 h 55). Aucune question réelle n'a encore été posée depuis.
+- Rejeu admin : nouveau moteur « Sol cherche et rédige » (`gpt-6.2-sol`, réflexion « low », la plus basse possible pour Sol ; sortie maximale de 4 000 jetons, qui incluent la réflexion ; sans secours). Il n'agit que dans un lot de rejeu et ne touche pas aux collègues.
+- Le moteur « gpt41_tout » est renommé « Luna cherche et rédige » : depuis la bascule, il appelle Luna.
+- Lot de comparaison conseillé : les 37 B/H (B01–B32 dans `docs/questions_boite_ipack_2025-2026.json` et H01–H05), notés 35/37 en gpt-4.1. Le passer une fois avec Luna, une fois avec Sol, et comparer les deux CSV avec la même grille.
+- Tests : 2 tests ajoutés, 2 tests mis à jour. Suite : 1 448 tests OK.
+
+— Claude

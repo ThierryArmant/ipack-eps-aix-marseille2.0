@@ -64,3 +64,16 @@ class OpenAIDirectTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main()
+
+
+class EssaiSolAdmin(unittest.TestCase):
+    def test_sol_reflexion_low_et_marge_de_sortie(self):
+        s = od.sol('cle')
+        self.assertEqual((s.model, s.reasoning_effort, s.max_tokens), ('gpt-6.2-sol', 'low', 4000))
+
+    def test_sol_seulement_dans_le_lot_admin(self):
+        import admin_retest_113_live as a
+        self.assertIn('sol', a.ENGINE_CHOICES.values())
+        app = open('app.py', encoding='utf-8').read()
+        self.assertIn('if _gpt41_selection and _lot_moteur == "sol":', app)
+        self.assertEqual(app.count('openai_direct.sol(openai_api_key)'), 2)

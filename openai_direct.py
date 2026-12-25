@@ -14,6 +14,13 @@ from urllib.request import Request, urlopen
 URL = 'https://api.openai.com/v1/chat/completions'
 MODELE_PRINCIPAL = 'gpt-6-luna'
 MODELE_SECOURS = 'gpt-6.1-terra'
+# Essai admin seulement (25/12/2026) : Sol n'accepte pas « none », réflexion minimale « low ».
+MODELE_SOL = 'gpt-6.2-sol'
+
+
+def sol(api_key, *, max_tokens=4000, timeout=90):
+    """La sortie maximale inclut les jetons de réflexion : marge large pour ne pas tronquer."""
+    return OpenAIDirect(MODELE_SOL, api_key, max_tokens=max_tokens, timeout=timeout, reasoning_effort='low')
 
 
 class OpenAIDirectError(RuntimeError):

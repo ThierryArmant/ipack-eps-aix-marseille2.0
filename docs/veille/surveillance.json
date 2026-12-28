@@ -1,9 +1,9 @@
 {
-  "date": "2026-12-21",
+  "date": "2026-12-28",
   "sources": {
     "BO national": {
       "url": "https://www.education.gouv.fr/bo",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://www.education.gouv.fr/reussir-au-lycee/baccalaureat-brevet-cap-parcoursup-le-calendrier-2027-341384": "Baccalauréat, brevet, CAP, Parcoursup : le calendrier 2027 | Ministère de l'Education nationale",
@@ -23,15 +23,16 @@
         "https://www.education.gouv.fr/bo/2026/Hebdo45/MENH2627097N": "Campagne d’avancement et de promotion de corps des personnels enseignants du second degré au titre de l’année 2027 | Ministère de l'Education nationale",
         "https://www.education.gouv.fr/bo/2026/Hebdo31/MENE2616997A": "Ouverture de la session 2027 de l'examen | Ministère de l'Education nationale",
         "https://www.education.gouv.fr/bo/2026/Hebdo46/MENE2628765N": "Évaluation des compétences expérimentales de la série sciences et technologies de laboratoire – Session 2027 | Ministère de l'Education nationale",
-        "https://www.education.gouv.fr/sites/default/files/document/Les%20%C3%A9preuves%20du%20baccalaur%C3%A9at%20en%20%C3%A9ducation%20physique%20et%20sportive.pdf-289647.pdf": "MINISTERE DE l’EDUCATION NATIONALE"
+        "https://www.education.gouv.fr/sites/default/files/document/Les%20%C3%A9preuves%20du%20baccalaur%C3%A9at%20en%20%C3%A9ducation%20physique%20et%20sportive.pdf-289647.pdf": "MINISTERE DE l’EDUCATION NATIONALE",
+        "https://www.education.gouv.fr/bo/2026/Hebdo46/MENE2626306N": "Évaluation des épreuves expérimentales de physique-chimie et des sciences de la vie et de la Terre – Session 2027 | Ministère de l'Education nationale"
       }
     },
     "BO EPS": {
       "url": "https://www.education.gouv.fr/bo/recherche?search_api_fulltext=education%20physique%20sportive",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
-        "https://eduscol.education.gouv.fr/sites/default/files/document/nds-consolidee-definition-epreuve-bac-eppcs-102123.pdf": "Baccalauréat général",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/nds-consolidee-definition-epreuve-bac-eppcs-102123.pdf": "https://eduscol.education.gouv.fr/sites/default/files/document/nds-consolidee-definition-epreuve-bac-eppcs-102123.pdf",
         "https://www.education.gouv.fr/bo/18/Hebdo9/MENE1804087C.htm": "Évaluation de l'éducation physique et sportive aux examens du baccalauréat professionnel, du brevet des métiers d'art, du certificat d'aptitude professionnelle et du brevet d'étude",
         "https://eduscol.education.gouv.fr/4434/education-physique-et-sportive": "Éducation physique et sportive | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
         "https://www.education.gouv.fr/bo/2026/Hebdo9/MENE2531948N": "Évaluation de l'éducation physique et sportive aux baccalauréats général et technologique | Ministère de l'Education nationale",
@@ -49,7 +50,9 @@
         "https://www.education.gouv.fr/sites/default/files/document/-ducation-physique-et-sportive-cap-et-2de-1e-tle-du-bac-pro--230406.pdf": "Propositions relatives aux épreuves d’examen en",
         "https://www.education.gouv.fr/sites/default/files/document/Les%20%C3%A9preuves%20du%20baccalaur%C3%A9at%20en%20%C3%A9ducation%20physique%20et%20sportive.pdf-289647.pdf": "MINISTERE DE l’EDUCATION NATIONALE",
         "https://www.education.gouv.fr/sites/default/files/document/Annexe%201%20%E2%80%93%20R%C3%A9f%C3%A9rentiel%20national%20pour%20le%20contr%C3%B4le%20en%20cours%20de%20formation%20(CCF)%20%E2%80%93%20Baccalaur%C3%A9at%20g%C3%A9n%C3%A9ral%20et%20technologique,%20enseignement%20commun%20d%E2%80%99%C3%A9ducation%20physique%20et%20sportive%20(EPS)-480509.pdf": "Annexe 1 – Référentiel national pour le contrôle en cours de formation (CCF) – Baccalauréat",
-        "https://www.education.gouv.fr/bo/15/Hebdo17/MENE1508815C.htm": "Évaluation de l'éducation physique et sportive - Liste nationale d'épreuves et référentiel national d'évaluation : modification | Ministère de l'Education nationale"
+        "https://www.education.gouv.fr/bo/15/Hebdo17/MENE1508815C.htm": "Évaluation de l'éducation physique et sportive - Liste nationale d'épreuves et référentiel national d'évaluation : modification | Ministère de l'Education nationale",
+        "https://www.education.gouv.fr/bo/17/Hebdo16/MENE1709045C.htm?cid_bo=115425": "Évaluation de l'éducation physique et sportive aux examens du baccalauréat professionnel, du brevet des métiers d'art, du certificat d'aptitude professionnelle et du brevet d'étude",
+        "https://www.education.gouv.fr/bo/2026/Hebdo4/MENE2622650N": "Épreuve terminale de l'enseignement de spécialité éducation physique, pratiques et culture sportives (EPPCS) | Ministère de l'Education nationale"
       }
     },
     "Aix-Marseille bulletins": {
@@ -59,7 +62,7 @@
     },
     "Aix-Marseille examens": {
       "url": "https://www.ac-aix-marseille.fr/examens-et-concours-121498",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://www.pedagogie.ac-aix-marseille.fr/jcms/c_11152529/fr/ressources-academiques-et-cyclades-eps": "Éducation physique et sportive, Aix - Marseille, Ressources académiques et Cyclades EPS",
@@ -81,7 +84,7 @@
     },
     "Aix-Marseille aménagements": {
       "url": "https://www.ac-aix-marseille.fr/amenagement-d-epreuves-aux-examens-121669",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://www.ac-aix-marseille.fr/inscriptions-aux-baccalaureats-general-et-technologique-2027-121766": "Inscriptions aux baccalauréats général et technologique 2027",
@@ -97,12 +100,13 @@
         "https://www.ac-aix-marseille.fr/informations-aux-candidats-baccalaureats-general-et-technologique-121743": "Informations aux candidats - Baccalauréats général et technologique | Académie d'Aix-Marseille",
         "https://www.ac-aix-marseille.fr/media/35159/download": "BA spécial n° xxx du xx - BGT Inscriptions au baccalauréat des candidats de terminale - Session 2025",
         "https://www.pedagogie.ac-aix-marseille.fr/upload/docs/application/pdf/2018-09/les_inaptitudes_en_eps_fiche_5_-_les_adaptations_et_amenagements.pdf": "MEMENTO : LES INAPTITUDES EN EPS FICHE N°5 – Les adaptations et aménagements",
-        "https://www.site.ac-aix-marseille.fr/clg-mistral-portdebouc/spip/EXAMENS-REVISIONS-et-DATES-nouveau-brevet-2026-informations-utiles-et-resultats.html": "EXAMENS : REVISIONS et DATES ( informations utiles et (…) - Collège Frédéric Mistral"
+        "https://www.site.ac-aix-marseille.fr/clg-mistral-portdebouc/spip/EXAMENS-REVISIONS-et-DATES-nouveau-brevet-2026-informations-utiles-et-resultats.html": "EXAMENS : REVISIONS et DATES ( informations utiles et (…) - Collège Frédéric Mistral",
+        "https://www.pedagogie.ac-aix-marseille.fr/upload/docs/application/pdf/2018-09/texte_complet_-_les_inaptitudes_en_eps_v4.0_le_250718.pdf": "https://www.pedagogie.ac-aix-marseille.fr/upload/docs/application/pdf/2018-09/texte_complet_-_les_inaptitudes_en_eps_v4.0_le_250718.pdf"
       }
     },
     "Nice": {
       "url": "https://www.ac-nice.fr/",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://www.ac-nice.fr/bac": "Baccalauréat | Académie de Nice",
@@ -134,7 +138,7 @@
     },
     "Créteil iPackEPS": {
       "url": "https://ipackeps.ac-creteil.fr/",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://ipackeps.ac-creteil.fr/spip.php?article21=": "Suivi des nouveautés iPackEPS",
@@ -153,7 +157,7 @@
     },
     "Éduscol EPS": {
       "url": "https://eduscol.education.gouv.fr/4434/education-physique-et-sportive",
-      "last_success": "2026-12-21",
+      "last_success": "2026-12-28",
       "mode": "recherche indirecte (Tavily, résultats non vérifiés)",
       "links": {
         "https://eduscol.education.gouv.fr/5697/dates-des-examens-2027": "Dates des examens 2027 | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
@@ -172,7 +176,11 @@
         "https://eduscol.education.gouv.fr/4551/baccalaureat-general": "Baccalauréat général | éduscol | Ministère de l'Éducation nationale | Direction générale de l'enseignement scolaire",
         "https://eduscol.education.gouv.fr/sites/default/files/document/25-esallme1pdf-112725.pdf": "BACCALAURÉAT GÉNÉRAL",
         "https://eduscol.education.gouv.fr/sites/default/files/document/25-frantepo1v1pdf-112932.pdf": "BACCALAURÉAT TECHNOLOGIQUE",
-        "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceresme1-128148.pdf": "BACCALAURÉAT GÉNÉRAL"
+        "https://eduscol.education.gouv.fr/sites/default/files/document/26-llceresme1-128148.pdf": "BACCALAURÉAT GÉNÉRAL",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/25-sesj2nc1v1-123707.pdf": "BACCALAURÉAT GÉNÉRAL",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/24-sesj2me3pdf-110655.pdf": "BACCALAURÉAT GÉNÉRAL",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/25-sesj1me1v1pdf-112668.pdf": "BACCALAURÉAT GÉNÉRAL",
+        "https://eduscol.education.gouv.fr/sites/default/files/document/23-pycj1nc1-sujetpdf-105252.pdf": "BACCALAURÉAT GÉNÉRAL"
       }
     }
   }

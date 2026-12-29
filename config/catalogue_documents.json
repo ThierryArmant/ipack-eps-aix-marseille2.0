@@ -856,9 +856,10 @@
       "textes"
     ],
     "motifs": [
-      "\\baed\\b|assistant d.education|preprofessionnalisation|vacataire|vacation|contractuel.{0,40}(?:diplome|qualif|recrut)|etudiant.{0,30}staps"
+      "\\baed\\b|assistant d.education|preprofessionnalisation|vacataire|vacation|contractuel.{0,40}(?:diplome|qualif|recrut)|etudiant.{0,30}staps",
+      "(?=.*(?:bpjeps|brevet (?:professionnel|d.etat)|diplome (?:d.etat|federal|sportif)|dejeps|\\bcqp\\b|educateur sportif|entraineur|moniteur|carte professionnelle|service civique|ancien eleve|titulaire mineur|mineur.{0,30}(?:diplom|titulaire)))(?=.*(?:encadr|faire cours|fait cours|prendre (?:une|la|ma) classe|enseign|remplac))"
     ],
-    "date_verification": "2026-11-03"
+    "date_verification": "2026-12-29"
   },
   "data/textes/escalade_controles_securite.txt": {
     "title": "Escalade SAE et moulinette : contrôles du professeur",

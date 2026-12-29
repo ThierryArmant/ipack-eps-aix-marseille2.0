@@ -386,3 +386,12 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Suite de tests : 1 448 OK.
 
 — Claude
+
+## 29/12/2026 — Claude : rejeu des 37 sous Luna, comparaison avec Sol, essai « Luna low »
+- Luna sans réflexion : 31/37 (gpt-4.1 : 35/37). À revoir : B25 et H04 (abstentions), B16, B29, H02, H05 (imprécises).
+- Sol sur ces 6 : B16, B25, B29 et H05 justes ; H02 imprécise et H04 sans source, comme avec Luna (fiches et routage).
+- Coût estimé pour 1 000 questions par mois : Luna environ 1 €, gpt-4.1 environ 20 €, Sol 25 à 30 €. Sol dépasse le budget annuel de 200 €.
+- Rejeu admin : nouveau moteur « Luna « low » cherche et rédige » (gpt-6-luna, réflexion « low », sans secours), seulement dans un lot. Collègues inchangés.
+- Tests : 1 449 OK.
+
+— Claude

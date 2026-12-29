@@ -75,5 +75,12 @@ class EssaiSolAdmin(unittest.TestCase):
         import admin_retest_113_live as a
         self.assertIn('sol', a.ENGINE_CHOICES.values())
         app = open('app.py', encoding='utf-8').read()
-        self.assertIn('if _gpt41_selection and _lot_moteur == "sol":', app)
-        self.assertEqual(app.count('openai_direct.sol(openai_api_key)'), 2)
+        self.assertIn('if _gpt41_selection and _lot_moteur in openai_direct.ESSAIS:', app)
+        self.assertEqual(app.count('openai_direct.essai(_lot_moteur, openai_api_key)'), 2)
+        self.assertIn('luna_low', a.ENGINE_CHOICES.values())
+
+    def test_luna_low(self):
+        m = od.essai('luna_low', 'cle')
+        self.assertEqual((m.model, m.reasoning_effort), ('gpt-6-luna', 'low'))
+        self.assertEqual(od.essai('sol', 'cle').model, 'gpt-6.2-sol')
+        self.assertIsNone(od.essai('gpt41_tout', 'cle'))

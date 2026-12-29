@@ -801,11 +801,8 @@ TracedLLM = _generation_runtime.TracedLLM
 usage_summary = _generation_runtime.usage_summary
 review_exam_answer = _generation_runtime.review_exam_answer
 import openai_direct
-# Streamlit garde en mémoire l'ancien module après une mise à jour : le recharger s'il date d'avant les essais
-# (29/12/2026, AttributeError ESSAIS en production).
-if not hasattr(openai_direct, "ESSAIS"):
-    import importlib
-    openai_direct = importlib.reload(openai_direct)
+# Streamlit peut garder en mémoire l'ancien module après une mise à jour (29/12/2026, AttributeError ESSAIS) :
+# les essais admin se lisent avec getattr, sans recharger le module (règle : pas d'importlib.reload ici).
 # Depuis le 25/12/2026 (décision de Thierry) : gpt-6-luna sans réflexion partout, Terra en secours.
 # gpt-4.1, gpt-4.1-mini et gpt-4o-mini sont arrêtés par OpenAI le 14 janvier 2027 (remplaçant désigné : gpt-6-luna).
 # Objet partagé entre sessions : sans secours (le secours garde un état « en panne » pour la question en cours).

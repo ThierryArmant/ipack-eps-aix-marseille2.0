@@ -403,3 +403,12 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Essai Luna « low » sur les 6 échecs : B25 et H05 justes ; B16, B29, H02 imprécises ; H04 sans source. Temps de 4,5 à 9 s par réponse. Sol : 4 sur 6.
 
 — Claude
+
+## 29/12/2026 11 h 15 — Claude : bascule des collègues sur Sol (décision de Thierry, « place Sol »)
+- Motif : moteur le plus efficace au rejeu (environ 35/37 estimé, contre 33 pour Luna « low » et 31 pour Luna).
+- `openai_direct.modele` : gpt-6.2-sol, réflexion « low », 3 000 jetons de marge de sortie pour la réflexion, délai de 60 s au moins. Secours seulement en cas d'échec : Luna sans réflexion, puis Terra. Le filet gpt-4.1 est retiré : il s'arrête le 14/01/2027.
+- Rejeu admin : « Moteur des collègues — Sol » (gpt41_tout) ; essais « Luna sans réflexion », « Luna low », « Sol ».
+- Coût estimé : environ 2,5 à 3 centimes par question, soit 13 à 16 € par mois au volume actuel, et 25 à 30 € pour 1 000 questions par mois. Thierry est prévenu : le budget annuel de 200 € suffit au volume actuel, pas à 1 000 questions par mois.
+- Tests : 1 449 OK.
+
+— Claude

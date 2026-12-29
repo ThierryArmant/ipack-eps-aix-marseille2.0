@@ -395,3 +395,11 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Tests : 1 449 OK.
 
 — Claude
+
+## 29/12/2026 10 h 53 — Claude : incident de production et correctif
+- Après le push 2ee7e3c, le hub plantait sur chaque question (AttributeError `openai_direct.ESSAIS`, ligne 1906) : Streamlit avait gardé l'ancien module `openai_direct` en mémoire. Durée : quelques minutes.
+- Correctif ece25ee (recharger le module), puis remplacé par une lecture `getattr(openai_direct, "ESSAIS", {})`, sans `importlib.reload` (règle du dépôt, test_targeted_repair).
+- Leçon : un nouvel attribut d'un module importé ne doit pas être lu directement par app.py sans repli.
+- Essai Luna « low » sur les 6 échecs : B25 et H05 justes ; B16, B29, H02 imprécises ; H04 sans source. Temps de 4,5 à 9 s par réponse. Sol : 4 sur 6.
+
+— Claude

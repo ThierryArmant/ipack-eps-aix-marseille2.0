@@ -412,3 +412,14 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Tests : 1 449 OK.
 
 — Claude
+
+## 29/12/2026 soir — Claude : fiches des réponses imprécises (B16, B29, H02, H04, DIEC)
+- Examinateur non trouvé (cas_concrets…) : nouvelle « Réponse directe » dans l'ordre suivant : deux causes, deux actions, relance de la distribution ; on écrit au service des examens (la DIEC à Aix-Marseille) seulement si le problème persiste.
+- Date limite de saisie (ipack_165, memoire_001) : « la division des examens de votre académie », sans renvoyer vers la DIEC d'Aix-Marseille un collègue dont l'académie n'est pas connue.
+- B29 (k3) : piste du navigateur (ordinateur, Firefox ou Chrome à jour) ajoutée dans la fiche « Choisir AFLP » ; le motif capte aussi « ne sont pas actives ».
+- B16 : formulation réelle ajoutée dans la fiche liste académique ; la fiche Accès n'est plus retenue quand la question parle de FCA ou de référentiel (faux positif sur « télécharger »).
+- H02 (article 94) : « Réponse directe » qui traite l'accès d'abord (synchronisation, entrée [Chef établissement] / [Professeur EPS]), puis la pièce.
+- H04 (projets_ou_les_trouver) : « Réponse directe » pour rédiger simplement : document déposé avec [Envoyer] pour les projets Étab, EPS et AS ; rubriques du projet et du bilan annuels SSS, sans saisie libre en un paragraphe documentée. Motif projet + bilan / rédiger.
+- Aucune nouvelle information : tout vient de fiches déjà vérifiées. Tests : 1 449 OK. Le rejeu des 6 avec le moteur des collègues (Sol) reste à faire.
+
+— Claude

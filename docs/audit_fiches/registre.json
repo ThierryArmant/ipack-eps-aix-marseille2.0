@@ -2932,7 +2932,7 @@
     },
     {
       "path": "data/examens/audit_faq_2026_10_12/k3_procedure_verifiee.txt",
-      "sha256": "dcee4174b24b73fbb2c9fb76988a4b346390f6143cbb0cff352f1914e311378c",
+      "sha256": "0cf9273f86bf974bae3d9d1696ffd1f499ba26915402318f5ebbf6e79e9a8ae8",
       "famille": "examens",
       "statut_audit": "a_relire",
       "statut_catalogue": "reponse_relue_audit_lot6_2026_10_13",
@@ -3444,7 +3444,7 @@
     },
     {
       "path": "data/examens/cas_concrets_lots_inaptes_coevaluation_etranger.txt",
-      "sha256": "046a696d1b37eca33dbfdfa8fca47c7623689546e71df7fa4f5793d7fbb3d515",
+      "sha256": "c58aaf364682e2320e9e0297575afd9755e585396e5a200ecfe21b851862e454",
       "famille": "examens",
       "statut_audit": "a_confirmer",
       "statut_catalogue": "reformulation_sources_lues_2026-10-11",
@@ -3933,7 +3933,7 @@
     },
     {
       "path": "data/examens/fiches/memoire_examens_santorin_001_situation_cadre_institutionnel_dates_limites_specificites_santorin_eps.txt",
-      "sha256": "ae2acb5918098a4a7749e2ba7feff6e4ecd941283f17168f767155b905ec7cd1",
+      "sha256": "146886ec953a6b0e2ae211dbb41aa9e63455b9a7bbf6a28ca43d4e97070ddd9d",
       "famille": "examens",
       "statut_audit": "a_relire",
       "statut_catalogue": "revu_2026-10-10_recoupement_sources",
@@ -7329,7 +7329,7 @@
     },
     {
       "path": "data/ipack/fiches/ipack_083_article_94_dossiers_dossier_sss_evolution_demande_de_reconduction_ou_fermeture_d_une_sss.txt",
-      "sha256": "5167a78cb21f67b0e4312bb5211150749b2340a0f125af325250eae7095de128",
+      "sha256": "be536146eb00b93138fb9f48a13350477c990b37e9d84af54942afd048a5797e",
       "famille": "ipack",
       "statut_audit": "a_confirmer",
       "statut_catalogue": "revue_2026-11-03_affirmations_controlees",
@@ -9176,7 +9176,7 @@
     },
     {
       "path": "data/ipack/fiches/ipack_165_situation_santorin_date_limite_de_saisie_des_notes.txt",
-      "sha256": "48bf7e405d9eb026296845e9099e39e5461f20fa28fbbd1fef80f671b2929bd3",
+      "sha256": "08ba2315b9a7e771b9c83150c47abd2ff2467715d81dec4c42d798af8039864c",
       "famille": "ipack",
       "statut_audit": "a_relire",
       "statut_catalogue": "revu_2026-10-10_recoupement_tutoriels_correspondant",
@@ -10833,7 +10833,7 @@
     },
     {
       "path": "data/ipack/situations_2026_10_17/fca_liste_academique_pas_de_depot.txt",
-      "sha256": "60b69e7aa9d9612197fba3798ed385330fed21bc607e78122bd0fa3ec4ea0988",
+      "sha256": "3b9900d5a9cbfeb4793ed51c369e3c7b7fc2350ce5286de1c75d15912c751190",
       "famille": "ipack",
       "statut_audit": "a_confirmer",
       "statut_catalogue": "extraction_technique_sources_existantes_2026-10-18",
@@ -10901,7 +10901,7 @@
     },
     {
       "path": "data/ipack/situations_2026_10_17/projets_ou_les_trouver.txt",
-      "sha256": "e9b3f548f085e8c731ff0b1135655fa19cece2533a94833e8e7ea59ddf7d1a8b",
+      "sha256": "04e136732dee642a07de5a821feb70830445cef012447487f317c943982e1b76",
       "famille": "ipack",
       "statut_audit": "a_confirmer",
       "statut_catalogue": "releve_ecran_correspondant_2026-10-18",

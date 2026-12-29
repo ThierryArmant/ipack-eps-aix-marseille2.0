@@ -7,6 +7,7 @@ Au bac professionnel et au CAP, la cause la plus fréquente, à vérifier, est q
 - Il s'agit de choisir des AFLP, pas des APSA : les APSA viennent du protocole.
 - Ce bouton est dans Santorin, pas dans iPackEPS ni dans Cyclades. Ce n'est pas un verrouillage : il n'y a rien à demander au chef d'établissement.
 - Si les cases restent grisées après ce choix, vérifier le cadenas du lot (verrouillé) et les droits sur le lot.
+- Autre cause fréquente, à vérifier en même temps (cases de 8 et 12 points inactives, notes qui s'effacent) : saisir sur un ordinateur, pas sur tablette ni téléphone, avec Firefox ou Chrome à jour ; en cas d'incident passager du serveur Santorin, réessayer plus tard et prévenir le correspondant examens EPS si le blocage persiste (fiche « impossible de saisir les notes dans Santorin », Aix-Marseille).
 C'est le fonctionnement du logiciel ; le texte national ne traite pas de ce bouton. Au bac GT, il n'y a pas de « Choisir AFLP » : voir la saisie des AFL.
 
 Portée : Logiciel (Santorin).

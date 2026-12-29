@@ -633,7 +633,8 @@
       "^(?!.*i ?pack).*(?:ordre de mission|convocation|imag.in|cyclades|santorin)",
       "(?=.*(?:telecharg|imprim|edit))(?=.*(?:fichier|document|certificat|convocation|releve|bordereau|fiche|protocole|liste))",
       "(?=.*(?:telecharg|depos|depot|publier|joindre|envoyer|import|transmet))(?=.*(?:reconduc|section sportive|\\bsss\\b|acte|piece jointe|document|fichier|bilan|projet))",
-      "installations? municipales?"
+      "installations? municipales?",
+      "\\bfca\\b|referentiel|fiche certificative"
     ],
     "centrer_motifs": [
       "(?=.*(?:connect|connex|acced|acces))(?=.*(?:ipack|portail))(?=.*ordinateur (?:personnel|perso))"
@@ -6227,7 +6228,7 @@
       "cap"
     ],
     "motifs": [
-      "(?=.*(?:grise|inactive|bloquee?s?|ne (?:peux|peut) pas saisir|impossible de saisir|choisir (?:les )?aflp))(?=.*(?:case|note|aflp|lot|saisi))(?!.*(?:protocole cyclades|groupe d.eleves|e-?mail|adresse))"
+      "(?=.*(?:grise|inactive|pas actives?|bloquee?s?|ne (?:peux|peut) pas saisir|impossible de saisir|choisir (?:les )?aflp))(?=.*(?:case|note|aflp|lot|saisi))(?!.*(?:protocole cyclades|groupe d.eleves|e-?mail|adresse))"
     ],
     "exclure_motifs": [
       "livret|bulletin|trimestre|moyenne annuelle|lsl\\b"
@@ -7518,7 +7519,8 @@
       "ipack"
     ],
     "motifs": [
-      "^(?=.*projets?)(?=.*(?:retrouv|consult|depos|deposer|ou |saisir|remplir|axes?|archiv|precedent|an dernier|reconduit|recopi|trouve))"
+      "^(?=.*projets?)(?=.*(?:retrouv|consult|depos|deposer|ou |saisir|remplir|axes?|archiv|precedent|an dernier|reconduit|recopi|trouve))",
+      "(?=.*projets?)(?=.*bilan)|(?=.*projets?)(?=.*(?:redig|ecrire|paragraphe|texte libre|case par case))"
     ],
     "exclure_motifs": [
       "programmation|bilan annuel|evolution|reconduction|fermeture|ouverture|appn"

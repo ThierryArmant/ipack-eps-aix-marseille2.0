@@ -130,7 +130,8 @@ def compact_comparison_diagnostic(result):
 
 # Un seul endroit pour choisir qui répond pendant le rejeu (le choix vaut pour tout le lot).
 ENGINE_CHOICES = {
-    "Luna cherche et rédige (moteur des collègues depuis le 25/12/2026)": "gpt41_tout",
+    "Moteur des collègues — Sol cherche et rédige (depuis le 29/12/2026)": "gpt41_tout",
+    "Luna sans réflexion cherche et rédige (moteur des collègues du 25 au 29/12/2026)": "luna",
     "Luna « low » cherche et rédige (essai : gpt-6-luna avec une courte réflexion, environ 2 à 3 fois le prix de Luna)": "luna_low",
     "Sol cherche et rédige (essai : gpt-6.2-sol, réflexion « low », environ 20 fois le prix de Luna)": "sol",
     "gpt-4.1 cherche, Mini rédige (moteur des collègues du 20/11/2026 après-midi)": "gpt41_cherche",
@@ -140,7 +141,8 @@ ENGINE_CHOICES = {
 }
 ENGINE_SHORT = {"mini": "Mini seul", "albert_redige": "Mini cherche, Albert rédige",
                 "gpt41_cherche": "gpt-4.1 cherche, Mini rédige",
-                "gpt41_tout": "Luna cherche et rédige",
+                "gpt41_tout": "moteur des collègues (Sol)",
+                "luna": "Luna sans réflexion",
                 "sol": "Sol cherche et rédige",
                 "luna_low": "Luna « low » cherche et rédige",
                 "comparaison": "comparaison Mini / Albert"}
@@ -154,7 +156,8 @@ ENGINE_HELP = {
                 "Essai pour comparer avec Luna sans réflexion ; n'agit que sur ce lot (moins d'un demi-centime par question).",
     "sol": "gpt-6.2-sol choisit les passages puis rédige la réponse courte (deux appels, réflexion « low »). "
            "Essai pour comparer avec Luna ; n'agit que sur ce lot (environ 5 centimes par question).",
-    "gpt41_tout": "Depuis le 25/12/2026 : gpt-6-luna choisit les passages puis rédige la réponse courte (deux appels, sans réflexion ; Terra en secours). Aucun appel à Albert. "
+    "luna": "gpt-6-luna sans réflexion choisit les passages puis rédige (deux appels, sans secours). Ancien moteur des collègues, gardé pour comparer.",
+    "gpt41_tout": "Depuis le 29/12/2026 : gpt-6.2-sol choisit les passages puis rédige la réponse courte (deux appels, réflexion « low » ; Luna puis Terra en secours). Aucun appel à Albert. "
                   "C'est ce que voient les collègues (environ 2 centimes par question).",
     "comparaison": "Deux réponses par question dans le CSV : Mini fait tout d'un côté, Albert fait tout de l'autre. "
                    "Au maximum 2 appels à chacun par question ; 50 questions par lot.",
@@ -338,7 +341,7 @@ def render(st):
         if engine == "albert_redige" and not state.get("admin_faithful", True):
             st.error("Cochez « Mode documenté » dans les outils admin : Albert rédige la réponse courte de ce mode.")
             return
-        if engine in ("gpt41_cherche", "gpt41_tout", "sol", "luna_low") and not state.get("admin_faithful", True):
+        if engine in ("gpt41_cherche", "gpt41_tout", "sol", "luna_low", "luna") and not state.get("admin_faithful", True):
             st.error("Cochez « Mode documenté » dans les outils admin : l'essai gpt-4.1 porte sur le choix des passages de ce mode.")
             return
         st.markdown("**③ Quelles questions ?**")

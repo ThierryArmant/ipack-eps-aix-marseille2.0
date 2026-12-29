@@ -23,7 +23,12 @@ def luna_low(api_key, *, max_tokens=3000, timeout=60):
     return OpenAIDirect(MODELE_PRINCIPAL, api_key, max_tokens=max_tokens, timeout=timeout, reasoning_effort='low')
 
 
-ESSAIS = {'sol': lambda key: sol(key), 'luna_low': lambda key: luna_low(key)}
+def luna(api_key, *, max_tokens=900, timeout=40):
+    """Essai admin : Luna sans réflexion (moteur des collègues du 25 au 29/12/2026), pour comparer."""
+    return OpenAIDirect(MODELE_PRINCIPAL, api_key, max_tokens=max_tokens, timeout=timeout)
+
+
+ESSAIS = {'sol': lambda key: sol(key), 'luna_low': lambda key: luna_low(key), 'luna': lambda key: luna(key)}
 
 
 def essai(moteur, api_key):
@@ -111,18 +116,20 @@ class OpenAIDirect:
 ARRET_GPT41 = '2027-01-14'
 
 
+# Moteur des collègues depuis le 29/12/2026 (décision de Thierry, « place Sol » : le plus efficace au rejeu).
+MODELE_COLLEGUES = MODELE_SOL
+MARGE_REFLEXION = 3000
+
+
 def modele(api_key, *, max_tokens=900, timeout=40, secours=True, aujourd_hui=None):
-    """Luna sans réflexion ; Terra en secours seulement si l'appel à Luna échoue (panne, délai, quota).
-    Jusqu'à l'arrêt de gpt-4.1 (14/01/2027), gpt-4.1 reste un dernier filet si Luna et Terra échouent toutes
-    les deux (par exemple un réglage refusé au premier déploiement) : la trace l'indique (secours utilisé)."""
-    import datetime
+    """Sol avec réflexion « low » (la plus basse que Sol accepte). La sortie maximale compte aussi les jetons de
+    réflexion : marge ajoutée pour ne pas tronquer. Secours seulement si l'appel à Sol échoue (panne, délai,
+    quota) : Luna sans réflexion, puis Terra ; la trace l'indique (secours utilisé)."""
     from albert_adapter import ModeleAvecSecours
-    principal = OpenAIDirect(MODELE_PRINCIPAL, api_key, max_tokens=max_tokens, timeout=timeout)
+    principal = OpenAIDirect(MODELE_COLLEGUES, api_key, max_tokens=max_tokens + MARGE_REFLEXION,
+                             timeout=max(timeout, 60), reasoning_effort='low')
     if not secours:
         return principal
-    filet = OpenAIDirect(MODELE_SECOURS, api_key, max_tokens=max_tokens, timeout=timeout)
-    jour = aujourd_hui or datetime.date.today().isoformat()
-    if jour < ARRET_GPT41:
-        filet = ModeleAvecSecours(filet, OpenAIDirect('gpt-4.1', api_key, max_tokens=max_tokens,
-                                                      timeout=timeout, reasoning_effort=None))
+    filet = ModeleAvecSecours(OpenAIDirect(MODELE_PRINCIPAL, api_key, max_tokens=max_tokens, timeout=timeout),
+                              OpenAIDirect(MODELE_SECOURS, api_key, max_tokens=max_tokens, timeout=timeout))
     return ModeleAvecSecours(principal, filet)

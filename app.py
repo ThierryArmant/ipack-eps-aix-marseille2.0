@@ -1887,7 +1887,7 @@ if prompt_a_traiter:
         # gpt-4.1 choisit les passages, Mini rédige, pour les collègues et les questions directes de l'admin.
         # Un lot de rejeu « Mini seul » ou « Albert » garde son moteur ; l'essai Albert de l'admin aussi.
         _gpt41_selection = bool(_faithful_trial and not _mixed_trial and not _albert_redige_trial
-                                and _lot_moteur in (None, "gpt41_cherche", "gpt41_tout", "sol", "luna_low"))
+                                and _lot_moteur in (None, "gpt41_cherche", "gpt41_tout", "sol", "luna_low", "luna"))
         if _albert_redige_trial:
             _albert_adapter = _generation_runtime.albert_adapter
             _albert_redacteur = _albert_adapter.AlbertLLM(

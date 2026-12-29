@@ -40,20 +40,22 @@ class OpenAIDirectTests(unittest.TestCase):
             with self.assertRaises(od.OpenAIDirectError):
                 llm.complete('Q')
 
-    def test_secours_terra_si_luna_echoue(self):
-        m = od.modele('cle', aujourd_hui='2027-02-01')
-        with mock.patch.object(m.primary, '_post', side_effect=OSError('réseau')), \
-             mock.patch.object(m.fallback, '_post', return_value=reponse(modele='gpt-6.1-terra')):
-            self.assertEqual(m.complete('Q').text, 'Réponse')
-        self.assertEqual(m.resolved_model, 'gpt-6.1-terra')
+    def test_collegues_sur_sol_reflexion_low_avec_marge(self):
+        m = od.modele('cle', max_tokens=600, timeout=30)
+        self.assertEqual((m.primary.model, m.primary.reasoning_effort, m.primary.max_tokens, m.primary.timeout),
+                         ('gpt-6.2-sol', 'low', 3600, 60))
+        seul = od.modele('cle', max_tokens=900, timeout=45, secours=False)
+        self.assertEqual((seul.model, seul.max_tokens), ('gpt-6.2-sol', 3900))
 
-    def test_gpt41_dernier_filet_seulement_avant_son_arret(self):
-        avant = od.modele('cle', aujourd_hui='2027-01-13')
-        self.assertEqual(avant.fallback.fallback.model, 'gpt-4.1')
-        self.assertIsNone(avant.fallback.fallback.reasoning_effort)
-        apres = od.modele('cle', aujourd_hui='2027-01-14')
-        self.assertEqual(apres.fallback.model, 'gpt-6.1-terra')
-        self.assertFalse(hasattr(apres.fallback, 'fallback'))
+    def test_secours_luna_puis_terra_si_sol_echoue(self):
+        m = od.modele('cle')
+        self.assertEqual((m.fallback.primary.model, m.fallback.primary.reasoning_effort), ('gpt-6-luna', 'none'))
+        self.assertEqual(m.fallback.fallback.model, 'gpt-6.1-terra')
+        with mock.patch.object(m.primary, '_post', side_effect=OSError('réseau')), \
+             mock.patch.object(m.fallback.primary, '_post', return_value=reponse()):
+            self.assertEqual(m.complete('Q').text, 'Réponse')
+        self.assertEqual(m.resolved_model, 'gpt-6-luna-2026-09-22')
+        self.assertNotIn('gpt-4.1', repr(vars(m.fallback.fallback)))
 
     def test_plus_aucun_modele_arrete_dans_le_moteur_des_collegues(self):
         app = open('app.py', encoding='utf-8').read()

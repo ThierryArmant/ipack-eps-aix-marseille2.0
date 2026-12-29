@@ -377,3 +377,12 @@ Thierry indique que la réponse iPackEPS transmise le 20/11 était **juste aupar
 - Tests : 2 tests ajoutés, 2 tests mis à jour. Suite : 1 448 tests OK.
 
 — Claude
+
+## 29/12/2026 — Claude : première question réelle sous Luna (BPJEPS mineur)
+- Question du 27/12 : « Un titulaire mineur d'un BPJEPS basket peut-il encadrer des élèves ? » Traitée par gpt-6-luna (version 1e872a8). Luna s'est abstenue : aucune fiche ne traitait l'âge. Classement de Thierry : « bonne attitude, fiche manquante ».
+- La question semble venir d'un club plutôt que d'un professeur.
+- Ajout dans `complement_statuts_personnels_eps.txt` : situation élargie (diplômé du sport, entraîneur, jeune majeur ou mineur, parent, ancien élève, service civique), réponse sur la responsabilité du professeur et la section sportive (MENE2334358C relue le 29/12), et renvoi au SDJES pour le cas d'un club hors école. L'âge d'accès au BPJEPS n'est PAS affirmé : sources contradictoires, Légifrance inaccessible.
+- Routage : nouveau motif du catalogue ; 7 formulations captées, 5 voisines non captées (élève mineur qui rentre seul, arbitre au bac, moniteur de ski…).
+- Suite de tests : 1 448 OK.
+
+— Claude

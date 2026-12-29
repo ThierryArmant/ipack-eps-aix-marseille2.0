@@ -75,7 +75,7 @@ class EssaiSolAdmin(unittest.TestCase):
         import admin_retest_113_live as a
         self.assertIn('sol', a.ENGINE_CHOICES.values())
         app = open('app.py', encoding='utf-8').read()
-        self.assertIn('if _gpt41_selection and _lot_moteur in openai_direct.ESSAIS:', app)
+        self.assertIn('if _gpt41_selection and _lot_moteur in getattr(openai_direct, "ESSAIS", {}):', app)
         self.assertEqual(app.count('openai_direct.essai(_lot_moteur, openai_api_key)'), 2)
         self.assertIn('luna_low', a.ENGINE_CHOICES.values())
 

@@ -801,6 +801,11 @@ TracedLLM = _generation_runtime.TracedLLM
 usage_summary = _generation_runtime.usage_summary
 review_exam_answer = _generation_runtime.review_exam_answer
 import openai_direct
+# Streamlit garde en mémoire l'ancien module après une mise à jour : le recharger s'il date d'avant les essais
+# (29/12/2026, AttributeError ESSAIS en production).
+if not hasattr(openai_direct, "ESSAIS"):
+    import importlib
+    openai_direct = importlib.reload(openai_direct)
 # Depuis le 25/12/2026 (décision de Thierry) : gpt-6-luna sans réflexion partout, Terra en secours.
 # gpt-4.1, gpt-4.1-mini et gpt-4o-mini sont arrêtés par OpenAI le 14 janvier 2027 (remplaçant désigné : gpt-6-luna).
 # Objet partagé entre sessions : sans secours (le secours garde un état « en panne » pour la question en cours).
@@ -1903,7 +1908,7 @@ if prompt_a_traiter:
             # Le lot « gpt-4.1 cherche, Mini rédige » garde Mini comme rédacteur, pour comparer.
             # Depuis le 25/12/2026 : gpt-6-luna rédige (sans réflexion), gpt-6.1-terra en secours.
             _generation_llm = openai_direct.modele(openai_api_key, max_tokens=900, timeout=40)
-        if _gpt41_selection and _lot_moteur in openai_direct.ESSAIS:
+        if _gpt41_selection and _lot_moteur in getattr(openai_direct, "ESSAIS", {}):
             # Essais admin (Sol le 25/12, Luna « low » le 29/12/2026) : sans secours, pour mesurer le moteur seul.
             _generation_llm = openai_direct.essai(_lot_moteur, openai_api_key)
         llm_reponse = TracedLLM(_generation_llm, usage_ia, capture_text=False) if mode in ("examens", "ipack", "textes") else _generation_llm
@@ -2946,7 +2951,7 @@ Les titres, priorités et exemples des fiches facilitent la recherche ; vérifie
                                 academy=academie_reponse, mode=mode, synthesis=True,
                                 # Depuis le 25/12/2026 : gpt-6-luna choisit les passages, gpt-6.1-terra en secours.
                                 selector_llm=(openai_direct.essai(_lot_moteur, openai_api_key)
-                                    if (_gpt41_selection and _lot_moteur in openai_direct.ESSAIS) else
+                                    if (_gpt41_selection and _lot_moteur in getattr(openai_direct, "ESSAIS", {})) else
                                     openai_direct.modele(openai_api_key, max_tokens=600, timeout=30)
                                     if (_gpt41_selection or _mixed_trial or _albert_redige_trial) else None),
                                 common_pool=not (_albert_redige_trial or _gpt41_selection))

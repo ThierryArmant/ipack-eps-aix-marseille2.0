@@ -1,10 +1,10 @@
 {
-  "dernier_passage": "2026-12-01",
-  "bo_dernier_numero_repere": "n° 45 du 26 novembre 2026 (sommaires n° 37 à 45 non lus, à vérifier)",
+  "dernier_passage": "2027-01-01",
+  "bo_dernier_numero_repere": "n° 49 du 24 décembre 2026 (sommaires n° 37 à 49 non lus, à vérifier)",
   "sources_inaccessibles": [
     "BO (lecture directe)",
     "Éduscol (lecture directe)",
-    "Académie Aix-Marseille (page examens EPS ; bulletins académiques en maintenance)"
+    "Académie Aix-Marseille (page examens EPS)"
   ],
   "elements": [
     {
@@ -62,6 +62,15 @@
       "date": "à vérifier",
       "url": "https://eduscol.education.gouv.fr/7096/pratiques-sportives-l-ecole",
       "source": "Éduscol"
+    }
+  ],
+  "a_verifier": [
+    {
+      "titre": "Texte du BO n° 49 (titre non lu, ministère chargé des sports)",
+      "date": "2026-12-24",
+      "url": "https://www.education.gouv.fr/bo/2026/Hebdo49/SPOV2632556J",
+      "source": "BO",
+      "nor": "SPOV2632556J"
     }
   ]
 }

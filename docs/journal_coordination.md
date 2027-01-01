@@ -3795,3 +3795,5 @@ Restent sans source recueillie (à ne pas traiter dans ce lot) : baignade en sor
 - Non fait : l'absence générale de « je n'ai pas d'information » quand aucune fiche ne traite du sujet (modification du moteur, à mesurer avant).
 
 - 2026-12-01 — Veille mensuelle : 0 textes nouveaux, voir docs/veille/2026-12.md
+
+- 2027-01-01 — Veille mensuelle : 0 textes nouveaux, voir docs/veille/2027-01.md
